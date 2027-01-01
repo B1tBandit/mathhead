@@ -1,0 +1,2158 @@
+# question => answer ## part of a note
+# An answer that starts with ! is an error that says so. One that ends in ... may go on. ⏎ is a new line.
+
+# The 13 problems this engine was built to solve on its own
+r=Integrate[Exp[-a x^2] Cos[b x],{x,-Infinity,Infinity},Assumptions->a>0&&Element[b,Reals]]; {FullSimplify[r==Sqrt[Pi/a] Exp[-b^2/(4a)],a>0],r} => {True...
+r=Integrate[Log[1+x]/(1+x^2),{x,0,1}]; {Abs[N[r-Pi Log[2]/8,20]]<10^-15,FullSimplify[r]} => {True...
+r=x[t]/.First@DSolve[{x''[t]+2 w x'[t]+w^2 x[t]==0,x[0]==x0,x'[0]==v0},x[t],t]; {FullSimplify[r==(x0+(v0+w x0)t)Exp[-w t]],r} => {True...
+k={{0,-z,y},{z,0,-x},{-y,x,0}}; r=IdentityMatrix[3]+Sin[a]k+(1-Cos[a])k.k; d=FullSimplify[r.Transpose[r],x^2+y^2+z^2==1]; {d===IdentityMatrix[3],d} => {True...
+v={a,b,c};u={x,y,z}; f=2(u.v)u+(w^2-u.u)v+2w Cross[u,v]; j=D[f,{{w,x,y,z}}]; {Simplify[j[[All,1]]==2w v+2Cross[u,v]],j[[All,1]]} => {True...
+r=Reduce[ForAll[x,Element[x,Reals],x^2+a x+1>0],a,Reals]; {r===(-2<a<2),r} => {True...
+r=FindInstance[-5<=gc<=0&&-5<=gt<=0&&-1<=ac<0&&gc+85/100 ac>gt+85/100,{gc,ac,gt},Reals]; {r=!={},r} => {True...
+r=y[n]/.First@RSolve[{y[n]==2y[n-1]+n,y[0]==0},y[n],n]; {(r/.n->#&/@{1,2,3,4})=={1,4,11,26},Simplify[r]} => {True...
+r=t[n]/.First@RSolve[{t[n]==2t[n/2]+n,t[1]==1},t[n],n]; {FullSimplify[r==n+n Log2[n],n>0],Simplify[r]} => {True...
+r=Minimize[{x^2+3y^2,x y>=1&&x+y<=5&&x>0&&y>0},{x,y}]; {FullSimplify[First[r]==2Sqrt[3]],r} => {True...
+r=Sum[k^2/2^k,{k,1,Infinity}]; {r===6,r} => {True...
+r=Count[Total[Rest[Sort[#]]]&/@Tuples[Range[6],4],n_/;n>=15]/6^4; {r===300/1296,r} => {True...
+r=UnitConvert[Quantity[3.5,"Meters"/"Seconds"],"Millimeters"/"Milliseconds"]; {Abs[QuantityMagnitude[r]-3.5]<10^-12&&Quiet[Head[Quantity[0.4,"Millimeters"]+0.85]=!=Quantity],Quiet[Quantity[0.4,"Millimeters"]+0.85]} => {True...
+
+# Problems it had not seen before. Each one checks its own answer
+r=Integrate[Log[Sin[x]],{x,0,Pi/2}]; {FreeQ[r,Integrate]&&Abs[N[r-(-Pi Log[2]/2),30]]<10^-20,r} => {True...
+r=Integrate[x/(Exp[x]-1),{x,0,Infinity}]; {FreeQ[r,Integrate]&&Abs[N[r-(Pi^2/6),30]]<10^-20,r} => {True...
+r=Integrate[Log[x]Log[1-x],{x,0,1}]; {FreeQ[r,Integrate]&&Abs[N[r-(2-Pi^2/6),30]]<10^-20,r} => {True...
+r=Integrate[(x-1)/Log[x],{x,0,1}]; {FreeQ[r,Integrate]&&Abs[N[r-(Log[2]),30]]<10^-20,r} => {True...
+r=Integrate[x^2/Sin[x]^2,{x,0,Pi/2}]; {FreeQ[r,Integrate]&&Abs[N[r-(Pi Log[2]),30]]<10^-20,r} => {True...
+r=Integrate[ArcTan[x]/x,{x,0,1}]; {FreeQ[r,Integrate]&&Abs[N[r-(Catalan),30]]<10^-20,r} => {True...
+r=Integrate[Exp[-x^2],{x,0,1}]; {FreeQ[r,Integrate]&&Abs[N[r-(Sqrt[Pi]Erf[1]/2),30]]<10^-20,r} => {True...
+r=t[n]/.First@RSolve[{t[n]==3t[n/2]+n,t[1]==1},t[n],n]; {And@@Table[Abs[N[(r-(3 n^Log2[3]-2n))/.n->2^i,30]]<10^-15*2^i,{i,0,8}],Simplify[r]} => {True...
+r=t[n]/.First@RSolve[{t[n]==4t[n/2]+n^2,t[1]==1},t[n],n]; {And@@Table[Abs[N[(r-(n^2(Log2[n]+1)))/.n->2^i,30]]<10^-15*2^i,{i,0,8}],Simplify[r]} => {True...
+r=t[n]/.First@RSolve[{t[n]==t[n/2]+1,t[1]==1},t[n],n]; {And@@Table[Abs[N[(r-(Log2[n]+1))/.n->2^i,30]]<10^-15*2^i,{i,0,8}],Simplify[r]} => {True...
+r=t[n]/.First@RSolve[{t[n]==7t[n/2]+n^2,t[1]==1},t[n],n]; {And@@Table[Abs[N[(r-(7/3 n^Log2[7]-4/3 n^2))/.n->2^i,30]]<10^-15*2^i,{i,0,8}],Simplify[r]} => {True...
+r=t[n]/.First@RSolve[{t[n]==2t[n/2]+n Log2[n],t[1]==0},t[n],n]; {And@@Table[Abs[N[(r-(n Log2[n](Log2[n]+1)/2))/.n->2^i,30]]<10^-15*2^i,{i,0,8}],Simplify[r]} => {True...
+r=t[n]/.First@RSolve[{t[n]==2t[n/3]+n,t[1]==1},t[n],n]; {And@@Table[Abs[N[(r-(3n-2 n^Log[3,2]))/.n->3^i,30]]<10^-15*3^i,{i,0,8}],Simplify[r]} => {True...
+r=Minimize[{x+y,x^2+y^2<=1},{x,y},Reals]; {Abs[N[First[r]-(-Sqrt[2]),30]]<10^-20,r} => {True...
+r=Minimize[{x^2+y^2+z^2,x+2y+3z==6},{x,y,z},Reals]; {Abs[N[First[r]-(18/7),30]]<10^-20,r} => {True...
+r=Minimize[{(x-2)^2+(y-1)^2,x+y<=2&&x>=0&&y>=0},{x,y},Reals]; {Abs[N[First[r]-(1/2),30]]<10^-20,r} => {True...
+r=Minimize[{4/x+9/y,x+y<=3&&x>0&&y>0},{x,y},Reals]; {Abs[N[First[r]-(25/3),30]]<10^-20,r} => {True...
+r=Minimize[{-x y z,x+y+z==1&&x>=0&&y>=0&&z>=0},{x,y,z},Reals]; {Abs[N[First[r]-(-1/27),30]]<10^-20,r} => {True...
+r=Minimize[x^4-3x^2+x,x]; {Abs[N[First[r],30]-N[MinimalBy[(#^4-3#^2+#)&/@(x/.Solve[4x^3-6x+1==0,x,Reals]),N][[1]],30]]<10^-20,N[r,12]} => {True...
+
+# Other kinds of work
+r=Integrate[Exp[-a x]Sin[b x]/x,{x,0,Infinity},Assumptions->a>0&&b>0]; {Abs[N[(r/.{a->2,b->3})-(ArcTan[3/2]),25]]<10^-15,r} => {True...
+r=Integrate[Log[1-2a Cos[x]+a^2],{x,0,Pi},Assumptions->a>1]; {Abs[N[(r/.a->3)-(2Pi Log[3]),25]]<10^-15,r} => {True...
+r=x[t]/.First@DSolve[{x''[t]+2c x'[t]+w^2 x[t]==F Cos[p t],x[0]==1,x'[0]==0},x[t],t]; at={c->1/5,w->3,F->2,p->2}; q=(D[r,{t,2}]+2c D[r,t]+w^2 r-F Cos[p t])/.at; {And@@(Abs[N[q/.t->#,25]]<10^-12&/@{3/10,17/10}),LeafCount[r]} => {True...
+A={{0,1,0,0},{-2k,0,k,0},{0,0,0,1},{k,0,-2k,0}}; r=MatrixExp[A t]; d=N[(r/.{k->3,t->7/10})-MatrixExp[N[(A/.k->3)7/10,40]],20]; {Max[Abs[d]]<10^-12,FullSimplify[r[[1,1]],k>0&&t>0]} => {True...
+r=v[t]/.First@DSolve[{v'[t]==g-k v[t]^2,v[0]==0},v[t],t]; {Abs[N[(r/.{g->10,k->1/10,t->1/2})-(10Tanh[1/2]),25]]<10^-15,r} => {True...
+r=Reduce[Sin[u]+Cos[u]>1&&0<=u<=2Pi,u,Reals]; {r===(0<u<Pi/2),r} => {True...
+r=MaxValue[{Sin[u]-(u-u^3/6),0<=u<=Pi/2},u]; {Abs[N[(r)-(1-Pi/2+Pi^3/48),25]]<10^-15,r} => {True...
+r=Sum[Binomial[n,i]^2,{i,0,n}]; {(r/.n->6)==924&&FreeQ[r,Sum],r} => {True...
+r=Limit[(Tan[u]-u)/(u-Sin[u]),u->0]; {r===2,r} => {True...
+r=Resolve[ForAll[{u,v},0<=u<=1&&0<=v<=1,Exp[-u v]+Sin[u+v]/3>1/4],Reals]; {r===True,r} => {True...
+r=Resolve[ForAll[u,0<=u<=Pi/2,Abs[Sin[u]-(u-u^3/6+u^5/120)]<5/1000],Reals]; {r===True,r} => {True...
+r=Resolve[ForAll[{u,v,z},0<=u<=1&&0<=v<=1&&1<=z<=2,z Cos[u]Cos[v]-Sin[u]/5>0],Reals]; {r===True,r} => {True...
+r=FindInstance[0<=u<=1&&0<=v<=1&&1<=z<=2&&z Cos[u]Cos[v]-2Sin[u]/5<=0,{u,v,z},Reals]; {Length[r]==1&&FreeQ[r,FindInstance],r} => {True...
+r=Resolve[ForAll[{a,b,d},1/10<=a<=1&&0<=b<=1&&0<=d<=1,3Sin[a]+2Sin[a+b]+3/2 Sin[a+b+d]>0],Reals]; {r===True,r} => {True...
+r=Resolve[ForAll[{u,v},0<=u<=1&&0<=v<=1&&u^2+v^2<=1,2-u-v-Exp[u v]/10>0],Reals]; {r===True,r} => {True...
+r=Resolve[ForAll[u,u>=0,(1+u)Exp[-u]<=1],Reals]; {r===True,r} => {True...
+r=Resolve[ForAll[{u,v},0<=u<=1&&0<=v<=1,ArcTan[u+1,v+1]+Sqrt[u^2+v^2+1]>1],Reals]; {r===True,r} => {True...
+r=Minimize[x^4-3x^2+x,x]; {Abs[N[First[r]-Min[(#^4-3#^2+#)&/@(x/.Solve[4x^3-6x+1==0,x,Reals])],30]]<10^-20,r} => {True...
+r=Sum[6/i,{i,6}]; {r==147/10,r} => {True...
+{Abs[NIntegrate[x^x,{x,0,1}]-0.7834305107121344]<10^-14,NIntegrate[x^x,{x,0,1}]} => {True...
+r=x/.Solve[x^3-3x+1==0,x]; {Length[r]==3&&And@@(Abs[N[#^3-3#+1,30]]<10^-25&/@r),r} => {True...
+r=x/.Solve[x^4-10x^2+1==0,x]; {Length[r]==4,r} => {True...
+r=v[t]/.First@DSolve[{v'[t]==g-k v[t]^2,v[0]==0},v[t],t,Assumptions->g>0&&k>0]; {FullSimplify[r==Sqrt[g/k]Tanh[Sqrt[g k]t],g>0&&k>0],r} => {True...
+
+# A place without a value breaks a claim, and the answer names the place
+Resolve[ForAll[x, -1<=x<=1, 1/x^2>0], Reals] => False ## one has none where x == 0
+Resolve[ForAll[x, 0<=x<=1, Log[x]<=x], Reals] => False ## one has none where x == 0
+Resolve[ForAll[{x,y}, 0<=x<=1&&0<=y<=1, x/(x+y)<=1], Reals] => False ## one has none at
+Resolve[ForAll[{x,y}, 0<=x<=1&&0<=y<=1&&x+y>0, x/(x+y)<=1], Reals] => True
+Resolve[ForAll[x, x==0||1/x^2>0], Reals] => True
+Resolve[ForAll[x, -1<=x<=1, (x^3)^(1/3)<=1], Reals] => False ## one has none where -1 <= x < 0
+Resolve[ForAll[{w}, -1/4 <= w <= 7/4, tanh(tan(1/w)) >= -11/10], Reals] => False ## one has none at w = 0
+Reduce[1/x>-5&&-10<=x<=10, x] => -10 <= x < -1/5 || 0 < x <= 10
+Reduce[1/x>-5, x] => x < -1/5 || 0 < x
+Reduce[Sqrt[x]>=-1&&-5<=x<=5, x] => 0 <= x <= 5
+Reduce[Log[x]<1&&-5<=x<=5, x] => 0 < x < E
+Reduce[Abs[x-1]<2, x] => -1 < x < 3
+Reduce[Floor[x]>2&&0<=x<=10, x] => ! cannot be told
+Minimize[{Sqrt[x], -1<=x<=1}, x] => {0, {x -> 0}}
+Simplify[1/x^2>0] => x != 0 ## the answer says where that is
+
+# A formula that is secretly 0 is never above or below 0
+Simplify[1-Sin[x]^2-Cos[x]^2>0] => False
+Simplify[1-Sin[x]^2-Cos[x]^2>=0] => True
+Simplify[(x+y)^2-x^2-2x y-y^2>0] => False
+Simplify[(x^2-1)/(x-1)-x-1>0] => False
+Resolve[ForAll[{x,y}, (x+y)^2-x^2-2x y-y^2>0], Reals] => False ## fails at every point
+Resolve[ForAll[{a,x}, 1<=a<=2, Sinh[a]-Sin[x]^2 Sinh[a]-Cos[x]^2 Sinh[a]>0], Reals] => False ## fails at
+Resolve[ForAll[{a,x}, 1<=a<=2, Sinh[a]-Sin[x]^2 Sinh[a]-Cos[x]^2 Sinh[a]>=0], Reals] => True
+Resolve[Exists[{a,x}, -1<=a<=2, 1/a-(Sin[x]^2/a+Cos[x]^2/a)>0], Reals] => False
+FindInstance[1/a-(Sin[x]^2/a+Cos[x]^2/a)>0&&0<=a<=1, {a,x}, Reals] => {}
+Resolve[ForAll[x, 2<=x<=1, 1-Sin[x]^2-Cos[x]^2>0], Reals] => True
+Minimize[{Sinh[a]-Sin[x]^2 Sinh[a]-Cos[x]^2 Sinh[a], 1<=a<=2&&0<=x<=1}, {a,x}] => {0, ... ## this value at every point
+Minimize[{x-x, 1<=x<=2}, x] => {0, ... ## this value at every point
+Simplify[1/(1-Sin[x]^2-Cos[x]^2)] => ComplexInfinity ## always 0
+Simplify[x/(Sin[x]^2+Cos[x]^2-1)+3] => ComplexInfinity
+
+Simplify[a x^2 y+1 - Sqrt[a^2 x^4 y^2 + 2a x^2 y+1] > 0, a>0&&y>0] => False ## both sides are the same
+Simplify[a x^2 y+1 - Sqrt[a^2 x^4 y^2 + 2a x^2 y+1] >= 0, a>0&&y>0] => True
+Resolve[ForAll[{u}, -2<=u<=-3/2, ArcTan[u,0]>=2.8], Reals] => True
+Resolve[ForAll[{u,v}, -2<=u<=-3/2&&0<=v<=1, 5/2<=ArcTan[u,v]<=3.15], Reals] => True
+Resolve[ForAll[{u,v}, -2<=u<=-3/2&&-1<=v<=0, ArcTan[u,v]<=Pi/2], Reals] => False ## fails at
+Resolve[ForAll[{x,y}, -1<=x<=1&&0<=y<=1, Sign[x]^2+y>0], Reals] => False ## fails at x = 0, y = 0
+Resolve[ForAll[x, 0<=x<=2, Floor[x/2]==0], Reals] => False ## fails at x = 2
+
+# Claims that only just hold or just fail were once proven wrongly
+Resolve[ForAll[{x}, 0 <= x <= 3, (3/4)*x^2 + x >= 1/100], Reals] => False ## fails at
+Resolve[ForAll[{x}, -1 <= x <= 1, (3/8)*x - 3/8 >= -73/200], Reals] => False ## fails at
+Resolve[ForAll[x, x>=0, Sin[x]<=x], Reals] => True
+Resolve[ForAll[x, 0<=x<=50, (1+x)Exp[-x]<=1], Reals] => True
+Resolve[ForAll[x, Element[x,Reals], x^4-3x^2+x+4>0], Reals] => True ## exact count of the roots
+Simplify[x^2+x y+y^2>=0] => True
+Simplify[x^2+y^2+z^2-x y-y z-x z>=0] => True
+Simplify[x^2+3x y+y^2>=0] => 0 <= x^2 + y^2 + 3*x*y
+Simplify[Abs[1+y^2-2a x y+a^2 x^2 y^2]] => 1 + y^2 - 2*a*x*y + a^2*x^2*y^2
+
+# A power of a power only joins where that holds
+(x^3)^(1/3) => (x^3)^(1/3)
+Simplify[(x^3)^(1/3), x>0] => x
+Simplify[Sqrt[1/x]-1/Sqrt[x], x>0] => 0
+Sqrt[-y] Sqrt[1/x] /. {x->-2, y->2} => Sqrt[-2]*Sqrt[-1/2]
+N[Sqrt[-2] Sqrt[-3]] => ! has no real value
+Simplify[ArcSin[Sin[x]], 0<x<1] => x
+Simplify[ArcSin[Sin[x]], 0<x<3] => ArcSin[Sin[x]]
+Simplify[Sqrt[x^2]] => Abs[x]
+Integrate[Sqrt[x^3], x] => 2*x^(5/2)/5
+Cos[2 ArcCos[x]] // Simplify => -1 + 2*x^2 ## no value where x < -1 || 1 < x
+Simplify[Cos[2 ArcCos[x]], -1<=x<=1] => -1 + 2*x^2
+Simplify[1/Abs[Cos[x]]^2] => 1/Cos[x]^2
+
+# Sums of angles, however deep, finish at once
+Simplify[cos(sin(sin(3*u + w) + 3*tanh(2)))] => Cos[Sin[Sin[3*u + w] + 3*Tanh[2]]]
+Simplify[Cos[Sin[Sin[a+b+c]+d]]] => Cos[Sin[d + Sin[a + b + c]]]
+Simplify[Sin[a+b+c+d+e+f+g+h]-Sin[a+b+c+d]Cos[e+f+g+h]-Cos[a+b+c+d]Sin[e+f+g+h]] => 0
+Simplify[Cos[Sin[a+b]]-Cos[Sin[a]Cos[b]+Cos[a]Sin[b]]] => 0
+Simplify[Sqrt[Tan[a+x]^4+2Tan[a+x]^2+1]] => 1/Cos[a + x]^2
+Simplify[Tan[x+y]-(Tan[x]+Tan[y])/(1-Tan[x]Tan[y])] => 0 ## no value where Cos[x + y] == 0
+
+# An answer that depends on what is known about the letters
+Solve[d^2 == a^2 + b^2 - 2 a b Cos[t] && 0 < t < Pi, t, Assumptions -> a>0 && b>0 && Abs[a-b] < d < a+b] => {{t -> ArcCos[(a^2/2 + b^2/2 - d^2/2)/(a*b)]}}
+Solve[x^2==4&&x>0, x] => {{x -> 2}}
+Solve[x+Sqrt[x]==6, x] => {{x -> 4}}
+
+# Limits next to an edge
+Limit[Sqrt[x], x->0] => 0 ## from above only
+Limit[Sqrt[x]/x, x->0, Direction->"FromBelow"] => ! no real value from below
+Limit[(Sqrt[x+Sqrt[x]]-x^(1/4))/x^(3/4), x->0] => 1/2
+Limit[(x^(1/3)-1)/(Sqrt[x]-1), x->1] => 2/3
+Limit[1/x, x->0] => Indeterminate ## from above it is Infinity
+Limit[x Log[x], x->0] => 0
+
+# Best values at a limit, at an edge or nowhere
+Minimize[{x, x>=3}, x] => {3, {x -> 3}}
+Maximize[{x, x<=3}, x] => {3, {x -> 3}}
+Minimize[x^3-3x, x] => {-Infinity, ...
+Minimize[{x^2+y^2, x+y>=1}, {x,y}] => {1/2, {x -> 1/2, y -> 1/2}}
+Maximize[{x y z, x+y+z==1&&x>=0&&y>=0&&z>=0}, {x,y,z}] => {1/27, {x -> 1/3, y -> 1/3, z -> 1/3}}
+Minimize[{4/a+9/b, a+b<=3&&a>0&&b>0}, {a,b}] => {25/3, {a -> 6/5, b -> 9/5}}
+
+# Sums and numbers with a name
+Sum[1/k^6, {k,1,Infinity}] => Pi^6/945
+Sum[1/k, {k,1,Infinity}] => ! keep growing
+Integrate[x^x, {x,0,1}] => ! 0.78343051071213
+Rationalize[0.125] => 1/8
+0^0 => Indeterminate
+0/0 => Indeterminate
+Median[{2,Sqrt[2],1}] => Sqrt[2]
+Average[Max[1d6,-1]] => 7/2
+Average[2d20kh1+5] => 753/40
+Chance[4d6kh3>=15] => 25/108
+
+# Text as other languages print it
+2.25*x**2 + sqrt(x) /. x -> 4.0 => 38
+pow(x, 2) + fabs(-3.0) /. x -> 2 => 7
+D[x.powi(3), x] => 3*x^2
+D[x^2 // Sin, x] => 2*x*Cos[x^2]
+
+let y: f32 = x.powi(2) + 1.0; y.sqrt() => Sqrt[1 + x^2]
+let mut k = 2.0;⏎k * x => 2*x
+float a = 1.0 - x;⏎return a*a*(3.0 - 2.0*a); => (1 - x)^2*(1 + 2*x)
+const K = 3; K x => 3*x
+return (x + 1)*2; => 2 + 2*x
+x % 3 => ! % differs between languages below 0
+round(x) => ! Write Round[x] or Floor[x + 1/2]
+
+# Python and JavaScript put a module in front
+math.sqrt(2) => Sqrt[2]
+2*math.pi*math.sqrt(9.0) => 6*Pi
+math.e**2 => E^2
+math.log(math.e) => 1
+math.log(8, 2) => 3
+math.tau/4 => Pi/2
+math.inf > 1 => True
+math.atan(1) => Pi/4
+math.floor(-2.5) => -3
+math.trunc(-2.5) => -2
+math.fmod(-7, 3) => -1
+math.comb(5, 2) => 10
+math.degrees(math.pi) => 180
+math.radians(180) => Pi
+numpy.exp(0) => 1
+np.exp(-x**2/2)/np.sqrt(2*np.pi) => Sqrt[2]*E^(-x^2/2)/(2*Sqrt[Pi])
+D[np.sin(x)**2, x] => 2*Cos[x]*Sin[x]
+np.arcsin(1) => Pi/2
+np.arctan2(1, -1) => 3*Pi/4
+np.mod(-7, 3) => 2
+np.clip(5, 0, 3) => 3
+x.clip(0, 1) => Max[0, Min[1, x]]
+Eq(x, 2) => x == 2
+Or(3 < 2, Not(3 < 2)) => True
+Rational(1, 3) + 1 => 4/3
+np.maximum(1, np.minimum(5, 2)) => 2
+np.power(2, 10) => 1024
+np.square(x + 1) => (1 + x)^2
+np.where(x > 0, x, -x) /. x -> -3 => 3
+Math.max(1, 2, 3) => 3
+Math.min(Math.max(5, 0), 3) => 3
+Math.log(Math.E) => 1
+Math.SQRT1_2 => Sqrt[2]/2
+math.nan => ! math.nan is not covered here
+math.sqrt => ! math.sqrt is not covered here
+math.nan(* a note *) => ! math.nan is not covered here
+np.linalg.norm(x) => ! np.linalg is not covered here
+np.round(2.5) => ! Write Round[x]
+math.remainder(7, 4) => ! Cannot read remainder(...)
+torch.floor(-2.5) => ! Cannot read .floor(...) here
+torch.log(x) => ! Cannot read .log(...) here
+x.floor(2) => ! Cannot read .floor(...) here
+x.max(3, 4) => ! Cannot read .max(...) here
+x.max(3) => Max[3, x]
+x.log(2) => Log[x]/Log[2]
+
+# Read as letters, these once turned a true claim into a false one
+Resolve[ForAll[x, x > 0 and x < 1, x^2 < x], Reals] => True
+Reduce[x^2 > 4 or x == 0, x] => x < -2 || x == 0 || 2 < x
+3 > 2 or 0 > 1 => True
+not 3 > 2 or 1 > 0 => True
+not (3 > 2 or 1 > 0) => False
+true && 3 > 2 => True
+false => False
+Integrate[x if x > 0 else -x, {x, -1, 2}] => 5/2
+1 if x > 1 else 2 if x > 0 else 3 /. x -> 1/2 => 2
+y = 1 + 1 if 3 > 2 else 5⏎y + 1 => 3
+0 if 1 > 2 or 2 > 1 else 7 => 0
+if x > 0 { 1 } else { 2 } => ! An if statement is not covered here
+x if x > 0 => ! Expected "else"
+
+# Between numbers these work on bits, and they once read as and, or and not
+6 & 3 => ! Write BitAnd[a, b]
+6 & 3 > 2 => ! Write BitAnd[a, b]
+12 & -12 => ! Write BitAnd[a, b]
+x & y => ! Write BitAnd[a, b]
+6 | 1 => ! Write BitOr[a, b]
+(6 | 1) === 7 => ! Write BitOr[a, b]
+Count[Table[n | 1, {n, 0, 3}], 1] => ! Write BitOr[a, b]
+~5 == -7 => ! Write BitNot[a]
+~~2.7 => ! Write BitNot[a]
+5 xor 3 => ! Write BitXor[a, b]
+|x - 3| => ! Write Abs[x]
+2|x| + 1 => ! Abs[x] for |x|
+
+# Languages read these differently
+5 > 1 & 2 > 0 => ! Write BitAnd[a, b]
+~(x > 0) => ! Write BitNot[a]
+(x > 1) & ~(x > 2) => ! Write BitNot[a]
+!0 > 5 => ! Put brackets after it
+!x + 1 > 5 => ! Put brackets after it
+
+# Between claims they still mean and, or and not
+(x > 0) & (x < 1) => 0 < x < 1
+(5 > 3) & !(2 > 4) => True
+(x > 2) | (x < 1) & (x > 0) => 2 < x || x < 1 && 0 < x
+!(x > 0) || !p && q => x <= 0 || !p && q
+return not 3 > 2 => False
+(x > 0) &⏎(x < 1) => 0 < x < 1
+f = #^2 &⏎f[4] => 16
+#^2 &[3] => 9
+
+# In a chance | would be given
+Chance[(2d6 >= 8) | (2d6 >= 6)] => ! Write \[Conditioned] for that
+Probability[(x > 2) | (x > 1), x \[Distributed] NormalDistribution[0, 1]] => ! usually means given
+Chance[2d6 >= 8 \[Conditioned] 2d6 >= 6] => ! Conditioned with dice in it is not covered
+Chance[2d6 >= 8 || 2d6 >= 6] => 181/216
+
+# Every die you write is one roll, and a name keeps it
+Chance[5 <= 2d6 <= 8] => 5/9
+Chance[2d6 >= 5 && 2d6 <= 8] => 65/108
+Chance[2d6 == 7 == 7] => 1/6
+x = 1d6; Chance[x + x == 7] => 0
+x = 1d6; Chance[x + x == 8] => 1/6
+a = 1d6; b = a + 1; Chance[a + b > 8] => 1/2
+{a, b} = {1d6, 1d6}; Chance[a == b] => 1/6
+With[{r = 1d20}, Chance[r + r >= 30]] => 3/10
+r = 1d20; Average[If[r == 20, 2d8 + 3, If[r + 5 >= 15, 1d8 + 3, 0]]] => 87/20
+d = 3d6; Average[If[1d20 + 3 >= 15, Floor[d/2], d]] => 321/40
+hit = 1d20 + 5 >= 15; Chance[hit] => 11/20
+d1 = 1d8; d2 = 1d6; Average[d1 + d2] => 8
+f[x_] := x + x; Chance[f[1d6] == 8] => 1/6
+Average[fmod(1d6, 4)] => 3/2
+Average[smoothstep(1, 6, 1d6)] => 1/2
+
+# Everything around the dice is worked out for each roll
+Average[If[1d20 + 5 >= 15, 1d8 + 3, 0]] => 33/8
+Average[1d20 + 5 >= 15 ? 1d8 + 3 : 0] => 33/8
+Average[(1d8 + 3) if 1d20 + 5 >= 15 else 0] => 33/8
+Average[Boole[1d6 > 3] 1d4] => 5/4
+Average[Clip[1d20, {5, 10}]] => 33/4
+Average[Sort[{1d6, 1d6, 1d6}][[2]]] => 7/2
+Average[Count[{1d6, 1d6, 1d6}, x_ /; x >= 5]] => 1
+Average[{1d6, 1d4}] => {7/2, 5/2}
+Average[x 1d6] => 7*x/2
+Chance[Count[{1d6, 1d6, 1d6}, 6] >= 1] => 91/216
+Chance[EvenQ[1d6]] => 1/2
+Chance[Implies[1d6 > 3, 1d6 > 2]] => 5/6
+Chance[If[1d6 > 3, 1, 0]] => {{0, 1/2}, {1, 1/2}}
+ac = 15; Chance[1d20 + 5 >= ac && ac > 10] => 11/20
+Table[Chance[1d20 + k >= 15], {k, 0, 2}] => {3/10, 7/20, 2/5}
+
+# One roll is not enough here, or nothing asks about it
+Average[Total[Table[1d6, {3}]]] => ! Table with dice in it is not covered
+Average[Sum[1d6, {k, 1, 3}]] => ! Sum with dice in it is not covered
+Average[(# + 1d6)&[3]] => ! Function with dice in it is not covered
+f[x_] := 1d6 + x; Chance[f[1] > 3] => ! Dice after := are not covered
+Chance[r = 1d20; r > 3] => ! Name a roll before you ask about it
+Chance[1d6 > 3] + 1d6 => ! A roll has no single value
+x = 1d6; {Chance[x > 3], x} => ! A roll has no single value
+4d6kh3 >= 15 => ! 4d6kh3 is a roll
+Chance[3 > 2] => ! There are no dice in this
+Average[{1, 2, 3}] => ! The average of a list is Mean[{1, 2, 3}]
+Chance[1d6 > x] => ! Whether x < 1 holds is not known
+Average[1d6 > 3] => ! True and False are not numbers here
+Chance[d20 + 5 >= 15] => ! Write 1d20 for one die
+Chance[2 d6 >= 8] => ! 2d6 without a space for two
+Average[1d6!] => ! can mean that they explode
+Average[Factorial[1d6]] => 291/2
+Chance[4d6dl1 >= 10] => ! Cannot read the dice 4d6dl1
+2d6 + 3 /. d6 -> 4 => 11
+
+# In a pattern | is a choice
+Count[{1, 2, 3, 2}, 1|2] => 3
+Cases[{{1, 2}, {2, 3}}, {1|3, _}] => {{1, 2}}
+{1, 2, 3} /. 1|2 -> 5 => {5, 5, 3}
+FreeQ[{1, 2}, 1|3] => False
+FreeQ[{1, 2}, 3|4] => True
+FreeQ[{1, 2}, _Integer] => ! FreeQ with a pattern is not covered
+Element[n|m, Integers] => Element[n, Integers] && Element[m, Integers]
+
+# A plain number is not true or false
+5 && 3 > 2 => ! A number is not true or false here
+x + 1 || y > 2 => ! A number is not true or false here
+not 5 => ! A number is not true or false here
+1 if 5 else 0 => ! A number is not true or false here
+x - 1 ? 1 : 0 => ! A number is not true or false here
+max(2, 3) && 2 > 1 => ! A number is not true or false here
+(5 if 2 > 1 else 0) and 3 > 2 => ! A number is not true or false here
+!abs(5) => ! A number is not true or false here
+Sin[x] && 3 > 2 => ! A number is not true or false here
+floor(0.5) ? 1 : 2 => ! A number is not true or false here
+Boole[3] => ! A number is not true or false here
+Piecewise[{{5, 3}}, 80] => ! A number is not true or false here
+If[3, 1, 2, 4] => 4
+!x => !x
+x && y => x && y
+
+# True and false are not 1 and 0
+(3 > 2) * 5 => ! True and False are not numbers here
+(x > 0) * x => ! Write Boole[x > 0] for 1 or 0
+(3 > 2) == 1 => ! True and False are not numbers here
+True > False => ! True and False are not numbers here
+Max[3 > 2, 5] => ! True and False are not numbers here
+{True, False} + 1 => ! True and False are not numbers here
+Sum[k > 2, {k, 1, 5}] => ! True and False are not numbers here
+Total[{3 > 2, 2 > 1}] => ! True and False are not numbers here
+Count[{1, 2, 3, 4}, x_ /; (x > 2) * x > 3] => ! True and False are not numbers here
+Sum[Boole[k > 2] k, {k, 1, 5}] => 12
+(3 > 2) == (2 > 3) => False
+(3 > 2) != (2 > 3) => True
+
+# Solve uses all it is given
+Solve[{x^2 == 4, y}, x] => ! y is not an equation
+Solve[{x^2 == 4, 3}, x] => ! 3 is not an equation
+Solve[{x + y == 10, x - y}, {x, y}] => ! x - y is not an equation
+Solve[{x^2 == 4, x > 0}, x] => {{x -> 2}}
+Solve[{x^2 == a, a > 0}, x] => {{x -> -Sqrt[a]}, {x -> Sqrt[a]}}
+
+# Python's in, is and //
+3 in {1, 2} => ! "in" between two values is not covered here
+0 in [1, 2] => ! "in" between two values is not covered here
+x is None => ! "is" between two values is not covered here
+12 in - 3 => -3 + 12*in
+7 // 2 => ! write Floor[a/b]
+7 // n => ! write Floor[a/b]
+
+# A comment is not part of the formula
+x = 5  # the width⏎2 x => ! Leave comments out
+x = 5 // width⏎2 x => ! Leave comments out
+2 x // double it => ! Leave comments out
+w = 3; // width in m⏎2 w => ! Leave comments out
+5 /* wide */ + 1 => ! Leave comments out
+5 (* wide *) + 1 => 6
+Map[# + 1, {1, 2}] => ! # is the input of a function
+f = #^2 &; 3 // f => 9
+f[x_] := x^2; 3 // f => 9
+2 // Sqrt // N => 1.414213562373095
+
+# Types and 32-bit names in C
+(float)3/2 => 3/2
+1.0/(double)(3 + 1) => 0.25
+(long double)1/3 => 1/3
+(float)-x*2 => -2*x
+float(3)/2 => 3/2
+(x)(y) => x*y
+double + 1 => 1 + double
+(unsigned int)2.7 => ! Write trunc(x)
+int(2.7) => ! Write trunc(x)
+sqrtf(2.0)*fmaf(2, 3, 4) => 10*Sqrt[2]
+roundf(-2.5) => -3
+modf(7, 3) => ! Cannot read modf(...)
+
+# A call that is not known here is refused, because reading it as a letter gives sigmoid(0) = 0
+sigmoid(0) => ! Cannot read sigmoid(...)
+sinc(0) + 1 => ! Cannot read sinc(...)
+Factor(x^2 - 1) => ! use square brackets for a Wolfram name
+x_max(1 + t) => ! Cannot read x_max(...)
+x(x + 1) => x*(1 + x)
+v0(t + 1) => v0*(1 + t)
+x_0(t + 1) => x_0*(1 + t)
+2 pi(r^2 + 1) => 2*Pi*(1 + r^2)
+dt (v + 1) => dt*(1 + v)
+f[x_] := x + 1; f(0) => ! f is a function in this question
+f[x_] := x + 1; f[0] x(2) => 2*x
+
+# sin x is not sin times x
+sin x => ! sin needs its input in brackets
+cos 0 => ! cos needs its input in brackets
+7 mod 3 => ! mod needs its input in brackets
+FullSimplify[sin^2(x) + cos^2(x) == 1] => ! sin needs its input in brackets
+Simplify[sin(x)^2 + cos(x)^2] => 1
+gamma x + zeta^2 => zeta^2 + gamma*x
+sign x + max^2 => max^2 + sign*x
+power (x + 1) + degrees^2 => degrees^2 + power*(1 + x)
+Quantity[2, "radians^2"] => Quantity[2, "radians^2"]
+h step^2 + 5 min => 5*min + h*step^2
+Sin /@ {0, Pi/2} => {0, 1}
+
+# Numbers as code writes them
+0xFF + 0b101 + 0o17 => 275
+0x => 0
+1_000_000.5 => 1000000.5
+2.5e-1_0 => ! Did not expect "_"
+0.5f*x => ! 0.5f is unclear
+1e-3f => ! 1e-3f is unclear
+2f => 2*f
+5i32/2 => ! 5i32 is a whole number in Rust
+7_u8 => ! 7_u8 is a whole number in Rust
+(n as f64)/2.0 + 1.0 => 1 + 0.5*n
+2.7 as i32 => ! as i32 is not covered here
+as + f64 => as + f64
+x² => ! Cannot read '²'
+D[x², x] => ! Cannot read '²'
+x₀ + 1 => 1 + x₀
+
+# The same name can mean two things
+atan(1, -1) => 3*Pi/4
+atan(x, 1) /. x -> 1 => Pi/4
+ArcTan[1, -1] => -Pi/4
+fract(-1.5) => 0.5
+f64::fract(-1.5) => -0.5
+f64::round(2.5) => 3
+f64::max(1.0, 2.0) => 2
+f64::log(8.0, 2.0) => 3
+f64::consts::PI => Pi
+std::f64::consts::FRAC_PI_2 => Pi/2
+f64::INFINITY > 1 => True
+f64::EPSILON => ! f64::EPSILON is not covered here
+Self::DT*2 => 2*DT
+
+# An extra input is never dropped without a word
+Norm[{3,4},1] => 7
+Partition[{1,2,3,4},2,1] => {{1, 2}, {2, 3}, {3, 4}}
+Subsets[{1,2,3},{2}] => {{1, 2}, {1, 3}, {2, 3}}
+f[3,4] => f[3, 4]
+f=#^2&; f[4] => 16
+Sin[x]/.Sin->Cos => Cos[x]
+Coefficient[a x y+b x, x y] => a
+Clip[{-2,0.5,7}] => {-1, 0.5, 1}
+Normalize[{0,0}] => {0, 0}
+Sort[{3,1,2},Greater] => {3, 2, 1}
+
+# Below 0 a power only has a value where the power is whole
+Resolve[ForAll[x, -2<=x<=2, x^401 > -1], Reals] => False ## Proven false. It fails at x = -1
+Resolve[ForAll[x, -1<=x<=2, x^401 >= -1], Reals] => True ## Proven
+MinValue[{x^401, -1<=x<=1}, x] => -1 ## Proven: nothing that fits is lower
+Resolve[Exists[x, -2<=x<=2, Sign[x]*x^255 < 0], Reals] => False ## Proven
+Simplify[Abs[(-2)^x]] => Abs[(-2)^x]
+Minimize[{x^y, -3<=x<=3 && 1<=y<=3}, {x,y}] => ! Where x is below 0, x^y only has a value at whole y
+Minimize[{x^y, 1/2<=x<=3 && 1<=y<=3}, {x,y}] => {1/8, {x -> 1/2, y -> 3}}
+Reduce[(-2)^x > 1 && 1<=x<=5, x, Reals] => ! (-2)^x only has a value where x is whole
+D[(-2)^x, x] => ! (-2)^x only has a value where x is whole
+Integrate[(-2)^x, {x,0,1}] => ! (-2)^x only has a value where x is whole
+
+# A step has slope 0 and still climbs
+Resolve[ForAll[x, -1/2<=x<=-1/4, fract(3/2*x) <= -1/8], Reals] => False ## Proven false
+Resolve[ForAll[x, -3<=x<=1/2, Mod[x,3] >= 7/8], Reals] => False ## Proven false
+Resolve[ForAll[x, 0<=x<=2, Floor[x] <= x], Reals] => True ## Proven
+MinValue[{x-Floor[x], 1/4<=x<=3/4}, x] => 1/4 ## Proven: nothing that fits is lower
+Minimize[{Mod[x,3], 1<=x<=5/2}, x] => {1, {x -> 1}}
+Minimize[{UnitStep[x]+x, -1<=x<=2}, x] => {-1, {x -> -1}}
+Minimize[{If[x>1,x^2,5-x], -3<=x<=3}, x] => {1, {x -> 1}} ## a strict limit leaves the point itself out
+MinValue[{Max[x,y]-Min[x,y], -1<=x<=2 && -3/2<=y<=2}, {x,y}] => 0
+Minimize[{Abs[x-1]+Abs[x-3], -5<=x<=5}, x] => {2, {x -> 3}}
+Minimize[{x^2, x==1||x==2}, x] => {1, {x -> 1}} ## Proven: nothing that fits is lower
+Solve[x - Floor[x] == 1/2, x] => ! does not come down to one part with x in it
+Integrate[(x-Floor[x])^2, x] => ! no exact form found
+FindInstance[Round[x] == 3 && x < 27/10, x] => {{x -> 2.55}} ## Proven
+
+# A formula can come to anything next to a spot where it has no value
+Minimize[{x^2 + y^2 + y^2/x^2, -3<=x<=0 && 0<=y<=4 && x+y>=0}, {x, y}] => ! where the formula has no value
+Minimize[{x^2 + y^2 + Exp[1/x], -2<=x<=1 && -3<=y<=1 && 3x+y>=0}, {x, y}] => {0, {x -> 0, y -> 0}} ## it only gets close to this
+MinValue[{x Log[x], 0<=x<=1/10}, x] => -Log[10]/10
+MinValue[{Sin[x]/x, 0<=x<=1}, x] => Sin[1]
+
+# Two sides of a jump
+Limit[Floor[x], x->2] => Indeterminate ## from above it is 2, from below 1
+Limit[Floor[x], x->2, Direction->"FromBelow"] => 1
+Limit[Sign[x], x->0, Direction->"FromAbove"] => 1
+Limit[Round[x], x->3/2, Direction->"FromBelow"] => 1
+Limit[Mod[x,3], x->3, Direction->"FromBelow"] => 3
+Limit[If[x>1,x^2,5-x], x->1] => Indeterminate ## from above it is 1, from below 4
+Limit[Max[x,2x]/x, x->0] => Indeterminate ## from above it is 2, from below 1
+Limit[Exp[-1/x], x->0] => Indeterminate ## from above it is 0, from below Infinity
+Limit[Exp[1/x], x->0, Direction->"FromAbove"] => Infinity
+Series[Abs[x],{x,0,2}] => ! from below the formula is different there
+Series[Abs[x],{x,0,2}, Assumptions->x>0] => x
+
+# Too close to a limit, too large or too small to see at first
+Tanh[6000] < 1 => True
+Tanh[60000] == 1 => False
+Erf[100] < 1 => True
+Sign[1-Tanh[6000]] => 1
+Simplify[Erf[x] < 1] => True ## Proven
+Resolve[ForAll[x, Erf[x] < 1], Reals] => True ## Proven
+Reduce[Tanh[x] < 1 && 500<=x<=6000, x, Reals] => 500 <= x <= 6000
+Reduce[Tanh[x] > 1 && 500<=x<=600, x, Reals] => False
+Reduce[Exp[-x] > 0 && 200<=x<=300, x, Reals] => 200 <= x <= 300
+Reduce[Tanh[x*10^300] > 1/2 && 3/4<=x<=2, x, Reals] => 3/4 <= x <= 2
+Reduce[x Cos[x] <= 3 && Tanh[x] < 1 && 500<=x<=510, x, Reals] => 500 <= x <= 501.09001523160856682 || 504.21967107835174305 <= x <= 507.3731263974404335
+Reduce[Exp[x*10^20] > 5 && 1<=x<=2, x, Reals] => ! too large, or too close to 0, to work out
+FindInstance[Tanh[x] == 1 && 500<=x<=6000, x] => {} ## exact algebra
+Maximize[{Tanh[x], 500<=x<=6000}, x] => {Tanh[6000], {x -> 6000}} ## Proven: nothing that fits is higher.
+MaxValue[{Exp[-3*10^308*x^2], -1/4<=x<=0}, x] => 1 ## Proven: nothing that fits is higher.
+N[Exp[-1000]] => 5.0759588975494568*^-435
+N[Exp[1000]] => 1.970071114017047*^434
+N[1-Tanh[6000]] => 5.8512298243040081*^-5212
+N[1-Tanh[60000]] => ! too close to 0 to work out
+Simplify[Exp[10^30] x] => E^1000000000000000000000000000000*x
+Simplify[Tanh[10^19]] => Tanh[10000000000000000000]
+D[x^(10^30), x] => 1000000000000000000000000000000*x^999999999999999999999999999999
+Simplify[x^250 y/x^249] => x*y ## no value where x == 0
+Simplify[x^250 y/x^249, x!=0] => x*y
+Solve[x^250 y == 3, y] => {{y -> 3/x^250}}
+
+# What is not covered says so
+I^2 => ! only real numbers are covered
+Resolve[ForAll[x, x^2>=0], Complexes] => ! Complex numbers are not covered. Use SymPy for those
+PoissonDistribution[1] => PoissonDistribution[1]
+Quantity[0.4,"Millimeters"]+Quantity[2,"Seconds"] => ! Units do not match
+UnitConvert[Quantity[60,"mi/h"],"m/s"] => Quantity[16764/625, "m/s"]
+UnitConvert[Quantity[60,"mi/h"],"kg"] => ! Cannot turn "mi/h" (length time^-1) into "kg" (mass)
+FindInstance[x^2==2&&Element[x,Integers], x, Integers] => ! Whole numbers are not covered
+Rust["sinc", Sin[x]/x, {x,-1,1}] => ! no finite value at x = 0
+Rust["big", Sinh[y^3]^2, "f32", {y,1,4}] => ! is too big for f32 at y = 4
+Rust["big", Exp[x], {x,0,1000}] => ! is too big for f64 at x = 1000
+Rust["far", x, "f32", {x,0,10^39}] => ! does not fit in f32
+Rust["scale", 10^40 x, "f32", {x,0,1/100}] => ! a step on the way there does not
+Rust["scale", x/10^50, "f32", {x,0,1}] => ! does not fit in f32
+Samples[Exp[x], {x,0,1000}] => ! is too big for f64 at x = 1000
+CubeRoot[-8] => -2
+If[x>0, x, -x] => Piecewise[{{x, 0 < x}}, -x]
+If[x>0, y=1, y=2] => ! is not known
+
+# Written as Rust. The test builds all of these and runs the table that comes with each
+Rust["spring", (x0+(v0+w x0)t)Exp[-w t], {t,0,10}, {w,0.1,20}, {x0,-5,5}, {v0,-5,5}] => ...
+Rust["spring_slope", D[(x0+(v0+w x0)t)Exp[-w t], {{t,w}}], {t,0,10}, {w,0.1,20}, {x0,-5,5}, {v0,-5,5}] => ...
+n=Sqrt[w^2+x^2+y^2+z^2]; u={x,y,z}/n; v={a,b,c}; Rust["turn_slope", D[2(u.v)u+(w^2/n^2-u.u)v+2w/n Cross[u,v], {{w,x,y,z}}], {w,0.1,1}, {x,0.1,1}, {y,0.1,1}, {z,0.1,1}, {a,-1,1}, {b,-1,1}, {c,-1,1}] => ...
+Rust["ease", Piecewise[{{0,a<=0},{1,a>=1}},3a^2-2a^3], "f32", {a,-1,2}] => ...
+Rust["wrap", Mod[a,2Pi]-Pi, {a,-20,20}] => ...
+Rust["corners", {Max[a,b,0], Min[a,b], Abs[a-b], Sign[a], Clip[a,{-1,1}]}, {a,-2,2}, {b,-2,2}] => ...
+Rust["angle", {ArcTan[a,b], ArcTan[b/2]}, {a,-2,2}, {b,0.1,2}] => ...
+Rust["turned", {ArcTan[-1, -u], ArcTan[-1, u v], ArcTan[u - 3, -u v]}, {u,-1,0}, {v,0,1}] => ...
+Rust["roots", {Sqrt[a], a^(1/3), CubeRoot[b], 1/Sqrt[a], a^(5/2)}, {a,0.1,9}, {b,-8,8}] => ...
+Rust["logs", {Log[a], Log2[a], Log10[a], Log[3,a]}, {a,0.1,100}] => ...
+Rust["curves", {Sinh[a], Cosh[a], Tanh[a], ArcSinh[a], ArcSin[a/3], ArcCos[a/3], ArcTanh[a/4]}, {a,-3,3}] => ...
+Rust["steps", {Floor[a], Ceiling[a], UnitStep[a]}, {a,-2.5,2.7}] => ...
+Rust["powers", {2^a, a^b, Exp[-a^2], a^7, a^-2}, {a,0.2,3}, {b,-2,2}] => ...
+Rust["brackets", {a(b+1), a/(b c), a-(b-c)2, (a+b)^2, Sqrt[2](a+b), -a(b+c), -a^2, 2/(a/b)}, {a,1,2}, {b,1,2}, {c,1,2}] => ...
+Rust["drop", 2Sin[a/2]^2, {a,10^-9,10^-7}] => ...
+Rust["mixed", If[a>b, a Sin[b], b Cos[a]], {a,-2,2}, {b,-2,2}] => ...
+Rust["long_ratio", a 12345678901234567890123/98765432109876543210987, {a,-2,2}] => ...
+Rust["long_ratio_32", a 123456789/987654321, "f32", {a,-2,2}] => ...
+
+# Everyday uses. Wolfram gave the same value for each of these on 2026-12-30
+First[{3,1,2}] => 3
+Last[{3,1,2}] => 2
+Rest[{3,1,2}] => {1, 2}
+Most[{3,1,2}] => {3, 1}
+Take[{5,4,3,2,1},2] => {5, 4}
+Take[{5,4,3,2,1},-2] => {2, 1}
+Take[{5,4,3,2,1},{2,4}] => {4, 3, 2}
+Drop[{5,4,3,2,1},2] => {3, 2, 1}
+Drop[{5,4,3,2,1},-1] => {5, 4, 3, 2}
+Length[{a,b,{c,d}}] => 3
+Total[{1,2,3,x}] => 6 + x
+Total[{{1,2},{3,4}}] => {4, 6}
+Sort[{3,1,2}] => {1, 2, 3}
+Sort[{3,1,2},Greater] => {3, 2, 1}
+Reverse[{1,2,3}] => {3, 2, 1}
+Join[{1,2},{3},{4,5}] => {1, 2, 3, 4, 5}
+Append[{1,2},3] => {1, 2, 3}
+Prepend[{1,2},0] => {0, 1, 2}
+Flatten[{1,{2,{3,4}},5}] => {1, 2, 3, 4, 5}
+Flatten[{1,{2,{3,4}},5},1] => {1, 2, {3, 4}, 5}
+Union[{3,1,2,1},{5,3}] => {1, 2, 3, 5}
+DeleteDuplicates[{3,1,3,2,1}] => {3, 1, 2}
+Range[5] => {1, 2, 3, 4, 5}
+Range[2,11,3] => {2, 5, 8, 11}
+Range[0,1,1/4] => {0, 1/4, 1/2, 3/4, 1}
+Tuples[{0,1},2] => {{0, 0}, {0, 1}, {1, 0}, {1, 1}}
+Tuples[{{1,2},{3,4}}] => {{1, 3}, {1, 4}, {2, 3}, {2, 4}}
+Subsets[{a,b,c}] => {{}, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}}
+Subsets[{a,b,c},{2}] => {{a, b}, {a, c}, {b, c}}
+Permutations[{1,2,3}] => {{1, 2, 3}, {1, 3, 2}, {2, 1, 3}, {2, 3, 1}, {3, 1, 2}, {3, 2, 1}}
+Mean[{1,2,3,4,x}] => 2 + x/5
+Median[{5,3,1,4}] => 7/2
+Median[{2,Sqrt[2],1}] => Sqrt[2]
+Variance[{1,2,3,4}] => 5/3
+StandardDeviation[{2,4,4,4,5,5,7,9}] => 4*Sqrt[14]/7
+Accumulate[{1,2,3,4}] => {1, 3, 6, 10}
+Differences[{1,4,9,16}] => {3, 5, 7}
+Partition[{1,2,3,4,5,6},2] => {{1, 2}, {3, 4}, {5, 6}}
+Partition[{1,2,3,4,5},2,1] => {{1, 2}, {2, 3}, {3, 4}, {4, 5}}
+ConstantArray[0,4] => {0, 0, 0, 0}
+MapThread[Plus,{{1,2},{3,4}}] => {4, 6}
+Map[#^2&,{1,2,3}] => {1, 4, 9}
+f[x_]:=x^2+1; f/@{1,2,3} => {2, 5, 10}
+Apply[Plus,{1,2,3}] => 6
+Times@@{2,3,4} => 24
+Select[Range[10],#>5&] => {6, 7, 8, 9, 10}
+SortBy[{{2,b},{1,c},{3,a}},First] => {{1, c}, {2, b}, {3, a}}
+MinimalBy[{-3,2,-1,1},Abs] => {-1, 1}
+MaximalBy[Range[-3,3],#^2&] => {-3, 3}
+MinimalBy[{4,1,3,2},Identity,2] => {1, 2}
+Fold[Plus,0,{1,2,3}] => 6
+Fold[#1*2+#2&,{1,0,1,1}] => 11
+Nest[#/2+1/#&,1,3] => 577/408
+x^2+x/.x->3 => 12
+{a,b,c}/.{a->1,b->2} => {1, 2, c}
+{{1,2},{3,4}}[[2,1]] => 3
+{10,20,30}[[-1]] => 30
+{{1,2},{3,4}}[[All,2]] => {2, 4}
+{1,2,3}.{4,5,6} => 32
+Table[i^2,{i,4}] => {1, 4, 9, 16}
+Table[i+j,{i,2},{j,3}] => {{2, 3, 4}, {3, 4, 5}}
+Table[k,{k,0,1,1/3}] => {0, 1/3, 2/3, 1}
+Product[k,{k,1,5}] => 120
+Product[(k+1)/k,{k,1,9}] => 10
+Count[{1,2,1,3},1] => 2
+Count[{1,5,7},_?(#>4&)] => 2
+Cases[{1,5,7},n_/;n>4] => {5, 7}
+MemberQ[{1,2,3},2] => True
+If[2>1,yes,no] => yes
+Module[{t=3},t^2] => 9
+With[{t=x+1},t^2] => (1 + x)^2
+Block[{t=2},t+1] => 3
+Assuming[x>0,Simplify[Sqrt[x^2]]] => x
+Implies[True,False] => False
+Not[1<2] => False
+SameQ[1,1] => True
+1=!=2 => True
+TrueQ[a==b] => False
+NumberQ[3/2] => True
+NumericQ[Sqrt[2]] => True
+Element[2,Integers] => True
+Expand[(x+y)^3] => x^3 + y^3 + 3*x*y^2 + 3*x^2*y
+ExpandAll[(x+1)^2/(y+1)^2] => 1/(1 + y)^2 + 2*x/(1 + y)^2 + x^2/(1 + y)^2
+Together[1/x+1/(x+1)] => (1 + 2*x)/(x + x^2)
+Cancel[(x^2-1)/(x-1)] => 1 + x
+Factor[x^4-1] => (-1 + x)*(1 + x)*(1 + x^2)
+Factor[x^3-6x^2+11x-6] => (-3 + x)*(-2 + x)*(-1 + x)
+Factor[x^2-2] => -2 + x^2
+Factor[6x^2+5x y+y^2] => (2*x + y)*(3*x + y)
+Coefficient[3x^2+a x+5,x] => a
+Coefficient[3x^2+a x+5,x,2] => 3
+Coefficient[3x^2+a x+5,x,0] => 5
+CoefficientList[1+2x+5x^3,x] => {1, 2, 0, 5}
+N[Pi,30] => 3.14159265358979323846264338328
+N[Sqrt[2]+E] => 4.1324953908321403
+Rationalize[0.125] => 1/8
+Rationalize[0.3333,1/100] => 1/3
+Solve[x^2-5x+6==0,x] => {{x -> 2}, {x -> 3}}
+Solve[a x+b==0,x] => {{x -> -b/a}}
+Solve[{x+y==3,x-y==1},{x,y}] => {{x -> 2, y -> 1}}
+Solve[x^3-x==0,x] => {{x -> -1}, {x -> 0}, {x -> 1}}
+NSolve[x^2-2==0,x] => {{x -> -1.414213562373095}, {x -> 1.414213562373095}}
+FindRoot[Cos[x]==x,{x,1}] => {x -> 0.73908513321516064166}
+FindRoot[x^3-2,{x,1}] => {x -> 1.2599210498948731648}
+Limit[Sin[x]/x,x->0] => 1
+Limit[(1+1/n)^n,n->Infinity] => E
+Limit[1/x,x->0,Direction->"FromAbove"] => Infinity
+Series[Exp[x],{x,0,4}]//Normal => 1 + x + x^2/2 + x^3/6 + x^4/24
+Normal[Series[Log[1+x],{x,0,3}]] => x - x^2/2 + x^3/3
+SeriesCoefficient[1/(1-x),{x,0,7}] => 1
+SeriesCoefficient[Sin[x],{x,0,5}] => 1/120
+D[x^3 y,x] => 3*x^2*y
+D[x^3 y,{x,2}] => 6*x*y
+D[Sin[x y],x,y] => Cos[x*y] - x*y*Sin[x*y]
+D[{x^2,x y},{{x,y}}] => {{2*x, 0}, {y, x}}
+Integrate[x^2,{x,0,1}] => 1/3
+Integrate[x y,{x,0,1},{y,0,2}] => 1
+Integrate[Exp[-x^2],{x,-Infinity,Infinity}] => Sqrt[Pi]
+NIntegrate[Sin[x^2],{x,0,1}] => 0.31026830172338110181
+NIntegrate[Exp[-x]/Sqrt[x],{x,0,Infinity}] => 1.7724538509055160273
+Max[3,1,2] => 3
+Min[3,x,2]/.x->1 => 1
+Max[{1,5,2}] => 5
+Clip[5,{0,1}] => 1
+Clip[-3] => -1
+Clip[0.4,{0,1}] => 0.4
+Sinc[0] => 1
+Sinc[Pi/2] => 2/Pi
+Quotient[17,5] => 3
+Quotient[-17,5] => -4
+Mod[17,5] => 2
+Mod[-17,5] => 3
+Mod[7/2,2] => 3/2
+Mod[5,3,1] => 2
+Boole[2>1] => 1
+Piecewise[{{x^2,x<0},{x,x>=0}}]/.x->-2 => 4
+Head[x+y] => Plus
+Head[{1}] => List
+FreeQ[x^2+y,z] => True
+FreeQ[x^2+y,x] => False
+Floor[-5/2] => -3
+Ceiling[5/2] => 3
+Round[5/2] => 2
+Round[7/2] => 4
+Round[-5/2] => -2
+Floor[7.9,2] => 6
+Sign[-3] => -1
+Abs[-7/2] => 7/2
+Log2[8] => 3
+Log10[1000] => 3
+Log[2,32] => 5
+Log[E^3] => 3
+Exp[2]*Exp[-2] => 1
+Sqrt[12] => 2*Sqrt[3]
+(-8)^(1/3) => (-8)^(1/3)
+Gamma[5] => 24
+Gamma[1/2] => Sqrt[Pi]
+5! => 120
+Binomial[10,3] => 120
+Binomial[n,2]/.n->7 => 21
+Zeta[2] => Pi^2/6
+Zeta[4] => Pi^4/90
+Erf[0] => 0
+Erf[Infinity] => 1
+UnitStep[-1] => 0
+UnitStep[0] => 1
+HeavisideTheta[3] => 1
+Sin[Pi/6] => 1/2
+Cos[Pi/12] => Sqrt[2]/4 + Sqrt[6]/4
+Tan[Pi/8] => Tan[Pi/8]
+ArcTan[1,1] => Pi/4
+ArcTan[-1,0] => Pi
+ArcSin[1/2] => Pi/6
+ArcCos[-1/2] => 2*Pi/3
+Sec[Pi/3] => 2
+Csc[Pi/4] => Sqrt[2]
+Cot[Pi/6] => Sqrt[3]
+Sech[0] => 1
+Coth[Log[2]] => Cosh[Log[2]]/Sinh[Log[2]]
+Csch[Log[2]] => 1/Sinh[Log[2]]
+ArcSinh[3/4] => ArcSinh[3/4]
+ArcCosh[5/3] => ArcCosh[5/3]
+ArcTanh[3/5] => ArcTanh[3/5]
+Tanh[Log[3]] => Tanh[Log[3]]
+GoldenRatio^2-GoldenRatio => -1/2 - Sqrt[5]/2 + (1 + Sqrt[5])^2/4
+30 Degree => Pi/6
+Sin[30 Degree] => 1/2
+EulerGamma-EulerGamma => 0
+Dot[{{1,2},{3,4}},{x,y}] => {x + 2*y, 3*x + 4*y}
+Transpose[{{1,2,3},{4,5,6}}] => {{1, 4}, {2, 5}, {3, 6}}
+DiagonalMatrix[{1,2,3}] => {{1, 0, 0}, {0, 2, 0}, {0, 0, 3}}
+Tr[{{1,2},{3,4}}] => 5
+Norm[{3,4}] => 5
+Norm[{1,-2,3},1] => 6
+Norm[{1,-2,3},Infinity] => 3
+MatrixPower[{{1,1},{1,0}},10] => {{89, 55}, {55, 34}}
+Eigenvalues[{{2,1},{1,2}}] => {3, 1}
+LinearSolve[{{2,1},{1,3}},{3,5}] => {4/5, 7/5}
+Inverse[{{a,b},{c,d}}] => {{d/(a*d - b*c), -b/(a*d - b*c)}, {-c/(a*d - b*c), a/(a*d - b*c)}}
+Total[Range[100]] => 5050
+Total[Table[1/k^2,{k,1,10}]] => 1968329/1270080
+Simplify[Sin[x]^2+Cos[x]^2] => 1
+FullSimplify[Cosh[x]^2-Sinh[x]^2] => 1
+Refine[Sqrt[x^2],x<0] => -x
+IdentityMatrix[2] => {{1, 0}, {0, 1}}
+RotationMatrix[Pi/6] => {{Sqrt[3]/2, -1/2}, {1/2, Sqrt[3]/2}}
+Mean[{{1,2},{3,4}}] => {2, 3}
+Total[{0.1,0.2}] => 0.3
+0.1+0.2==0.3 => True
+1/3+0.5 => 5/6
+2^0.5 => Sqrt[2]
+10^-3 => 1/1000
+1.5*^3 => 1500
+123456789^3 => 1881676371789154860897069
+2^100 => 1267650600228229401496703205376
+100!/98! => 9900
+
+# Odd spellings and corner cases, held to Wolfram the same way. Four answers differ from Wolfram on purpose.
+# Sort puts exact roots in order of size, Element[x, Reals] is True, 1 === 1.0 is True, and Solve and Reduce list real answers only
+Sort[{3,1,2},Less] => {1, 2, 3}
+Sort[{3,1,2},#1>#2&] => {3, 2, 1}
+Sort[{1,-1,2,-2},Abs[#1]<Abs[#2]&] => {-1, 1, -2, 2}
+Sort[{1,-1,1,-1,3,-3,3},Abs[#1]<=Abs[#2]&] => {1, -1, 1, -1, 3, -3, 3}
+Sort[{{1,a},{0,b},{1,c}},First[#1]<First[#2]&] => {{0, b}, {1, c}, {1, a}}
+Sort[{{2,1},{1,5},{1,2}}] => {{1, 2}, {1, 5}, {2, 1}}
+Sort[{2,Sqrt[2],1}] => {1, Sqrt[2], 2}
+Sort[{b,a,c}] => {a, b, c}
+Sort[{{1,2,3},{4}}] => {{4}, {1, 2, 3}}
+SortBy[{3,-3,1,-1},Abs] => {-1, 1, -3, 3}
+SortBy[{{2,x},{1,y},{2,a}},First] => {{1, y}, {2, a}, {2, x}}
+MinimalBy[Range[-3,3],#^2&,3] => {0, -1, 1}
+MaximalBy[Range[-3,3],#^2&,3] => {-3, 3, -2}
+MinimalBy[{2,1,-1,1},Abs] => {1, -1, 1}
+Partition[{1,2,3,4,5},2,3] => {{1, 2}, {4, 5}}
+Partition[{1,2,3,4,5},7] => {}
+Rationalize[0.61803,0.01] => 5/8
+Rationalize[3.14159,0.001] => 201/64
+Rationalize[Pi,1/100] => 22/7
+Rationalize[1/3,1/10] => 1/3
+Rationalize[1.5,0.5] => 3/2
+Rationalize[-2.7,1] => -2
+Norm[{1,2},3] => 3^(2/3)
+Norm[{1,2},3/2] => (1 + 2*Sqrt[2])^(2/3)
+Norm[{x,-2},Infinity]/.x->5 => 5
+Norm[{a,b},1] => Abs[a] + Abs[b]
+Take[{a,b,c,d},{2,3}] => {b, c}
+Take[{a,b,c,d},{-2,-1}] => {c, d}
+Take[{a,b,c,d},{3,2}] => {}
+Take[{a,b,c,d},{2}] => {b}
+Take[{a,b,c,d},0] => {}
+Drop[{a,b,c,d},{2,3}] => {a, d}
+Drop[{a,b,c,d},{3,2}] => {a, b, c, d}
+Drop[{a,b,c,d},{-1}] => {a, b, c}
+Subsets[{a,b,c},2] => {{}, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}}
+Subsets[{a,b,c,d},{2}] => {{a, b}, {a, c}, {a, d}, {b, c}, {b, d}, {c, d}}
+Subsets[{a,b,c},{1,2}] => {{a}, {b}, {c}, {a, b}, {a, c}, {b, c}}
+Subsets[{a,b,c},{0,1}] => {{}, {a}, {b}, {c}}
+Subsets[{a,b,c,d,e}] => {{}, {a}, {b}, {c}, {d}, {e}, {a, b}, {a, c}, {a, d}, {a, e}, {b, c}, {b, d}, {b, e}, {c, d}, {c, e}, {d, e}, {a, b, c}, {a, b, d}, {a, b, e}, {a, c, d}, {a, c, e}, {a, d, e}, {b, c, d}, {b, c, e}, {b, d, e}, {c, d, e}, {a, b, c, d}, {a, b, c, e}, {a, b, d, e}, {a, c, d, e}, {b, c, d, e}, {a, b, c, d, e}}
+Permutations[{b,a,c}] => {{b, a, c}, {b, c, a}, {a, b, c}, {a, c, b}, {c, b, a}, {c, a, b}}
+Permutations[{1,1,2}] => {{1, 1, 2}, {1, 2, 1}, {2, 1, 1}}
+Tuples[{a,b},0] => {{}}
+Differences[{1,4,9,16},2] => {2, 2}
+Differences[{1,2},5] => {}
+Differences[{{1,2},{4,8}}] => {{3, 6}}
+Accumulate[{{1,2},{3,4}}] => {{1, 2}, {4, 6}}
+Flatten[{{1,{2}},{3}},1] => {1, {2}, 3}
+Union[{2,1},{0}] => {0, 1, 2}
+ConstantArray[0,{2,3}] => {{0, 0, 0}, {0, 0, 0}}
+ConstantArray[x,{2,2}] => {{x, x}, {x, x}}
+Total[{}] => 0
+First[{a,b}->c] => {a, b}
+Last[a->b] => b
+First[a==b] => a
+Reverse[{{1,2},{3,4}}] => {{3, 4}, {1, 2}}
+Mean[{{1,2},{3,5}}] => {2, 7/2}
+Median[{{1,2},{3,4},{0,7}}] => {1, 4}
+Variance[{{1,2},{3,5}}] => {2, 9/2}
+StandardDeviation[{{1,2},{3,5}}] => {Sqrt[2], 3*Sqrt[2]/2}
+Median[{a,b}] => a/2 + b/2
+MapThread[f,{{a,b},{c,d}}] => {f[a, c], f[b, d]}
+MapThread[Dot,{{{1,2},{3,4}},{{5,6},{7,8}}}] => {17, 53}
+Map[Total,{{1,2},{3,4}}] => {3, 7}
+Apply[Times,{a,b,c}] => a*b*c
+Fold[f,x,{a,b}] => f[f[x, a], b]
+Fold[f,{a,b,c}] => f[f[a, b], c]
+Nest[f,x,3] => f[f[f[x]]]
+Nest[#^2&,3,0] => 3
+Range[5,1] => {}
+Range[5,1,-2] => {5, 3, 1}
+Range[1,2,0.25] => {1, 1.25, 1.5, 1.75, 2}
+Floor[-7,5] => -10
+Floor[7,-5] => 10
+Ceiling[7,5] => 10
+Ceiling[7,-5] => 5
+Round[15,10] => 20
+Round[5,10] => 0
+Round[7,-5] => 5
+Round[2.5] => 2
+Round[-3.5] => -4
+Round[7.3,0.5] => 7.5
+Mod[-1/2,1,-1/2] => -1/2
+Mod[7,-5] => -3
+Mod[7,-5,2] => 2
+Mod[-1,0.3] => 0.2
+Mod[{5,6,7},3] => {2, 0, 1}
+Mod[3Pi,2Pi] => Pi
+Clip[{-2,0.5,7}] => {-1, 0.5, 1}
+Sinc[0.0] => 1
+Sinc[2] => Sin[2]/2
+ArcTan[-1,2] => Pi - ArcTan[2]
+ArcTan[-1,-1] => -3*Pi/4
+ArcTan[0,-2] => -Pi/2
+ArcTan[0,0] => Indeterminate
+ArcTan[3,0] => 0
+ArcTan[-Sqrt[3],1] => 5*Pi/6
+ArcTan[1,-1] => -Pi/4
+ArcTan[x,y]/.{x->-2,y->-3} => -Pi + ArcTan[3/2]
+Element[1/2,Integers] => False
+Element[1/2,Rationals] => True
+Element[{1,2},Integers] => True
+Element[Infinity,Reals] => False
+Element[Pi,Reals] => True
+Element[Sqrt[-1],Reals] => False
+Element[Sqrt[-1]^2,Reals] => False
+Element[Exp[Log[-1]],Reals] => False
+Element[Sin[ArcSin[2]],Reals] => False
+Element[Log[-1]-Log[-1],Reals] => False
+Element[Sqrt[-1]*Sqrt[-1],Reals] => False
+FullSimplify[Sqrt[-1]==Sqrt[-1]] => ! never has a value
+FullSimplify[Log[-1]==Log[-1]] => ! never has a value
+Resolve[ForAll[x,Sin[ArcSin[2]]==2]] => False
+Element[Log[-1],Reals] => False
+Resolve[ForAll[x,Element[1/x,Reals]]] => False
+Resolve[ForAll[x,Element[Sqrt[x],Reals]]] => False
+Simplify[Sin[x Pi],Element[2x,Integers]] => ! domain of each letter
+Simplify[Sin[x Pi],Element[x+y,Integers]] => ! domain of each letter
+Simplify[Sqrt[x^2],Element[x+y,PositiveReals]] => Abs[x]
+FullSimplify[Sqrt[x^2]==x,Element[x+y,PositiveReals]] => Abs[x] == x
+Boole[{True,False}] => {1, 0}
+Boole[1<2<3] => 1
+Head[a==b] => Equal
+Head[Sqrt[2]] => Power
+Head[a/b] => Times
+Head[-x] => Times
+Head[3] => Integer
+Head[x] => Symbol
+Head[f[x]] => f
+Head[{a,b}] => List
+(a==b)[[2]] => b
+{{a,b},{c,d}}[[1]] => {a, b}
+{{a,b},{c,d}}[[1,2]] => b
+{{a,b},{c,d}}[[All,1]] => {a, c}
+{a,b,c}[[{1,3}]] => {a, c}
+{a,b,c}[[0]] => List
+{a->1,b->2}[[1,2]] => 1
+Solve[x^2==4,x][[1,1,2]] => -2
+x/.Solve[x^2==4,x] => {-2, 2}
+If[q,1,2,3] => 3
+If[1<2,yes] => yes
+If[1>2,yes] => Null
+Sqrt[-1] => Sqrt[-1]
+Log[-1] => Log[-1]
+D[x^2 y^3,{x,1},{y,2}] => 12*x*y
+D[{x y,x+y},{{x,y}}] => {{y, x}, {1, 1}}
+D[f[x],x] => f'[x]
+D[x^3,{x,0}] => x^3
+D[x^x,x] => x^x*(1 + Log[x])
+Derivative[2][Sin][x] => -Sin[x]
+Sin'[x] => Cos[x]
+g[t_]:=t^3;g''[2] => 12
+Coefficient[(x+1)^2,x] => 2
+Coefficient[a x y+b x,x y] => a
+Coefficient[x^2+2x,x^2] => 1
+CoefficientList[(1+x)^2,x] => {1, 2, 1}
+CoefficientList[a x^2+b,x] => {b, 0, a}
+Together[1/x+1/y] => (x + y)/(x*y)
+Limit[Abs[x]/x,x->0] => Indeterminate
+Limit[1/x,x->0] => Indeterminate
+Limit[1/x^2,x->0] => Infinity
+Limit[Sin[X]/X,X->0] => 1
+Limit[1/x,x->0,Direction->"FromBelow"] => -Infinity
+Limit[1/x,x->0,Direction->-1] => Infinity
+Limit[Exp[-a x],x->Infinity,Assumptions->a>0] => 0
+Series[Sin[x],{x,0,3},Assumptions->x>0]//Normal => x - x^3/6
+Integrate[x^2,{x,0,1},Method->"Automatic"] => 1/3
+Integrate[{x,x^2},{x,0,1}] => {1/2, 1/3}
+Integrate[x^n,{x,0,1},Assumptions->n>0] => 1/(1 + n)
+NIntegrate[x^2,{x,0,1},WorkingPrecision->20] => 0.33333333333333333333
+FindRoot[x^2==2,{x,1},Method->"Newton"] => {x -> 1.4142135623730950488}
+FindRoot[{x+y==3,x-y==1},{{x,1},{y,1}}] => {x -> 2, y -> 1}
+Solve[x^2==-1,x] => {}
+Solve[x^2==4&&x>0,x] => {{x -> 2}}
+Solve[x^2==4,x,Reals] => {{x -> -2}, {x -> 2}}
+Solve[x+y==1,x] => {{x -> 1 - y}}
+Reduce[x^2<4,x,Reals] => -2 < x < 2
+Resolve[ForAll[x,x^2>=0],Reals] => True
+Minimize[(x-1)^2,x,Reals] => {0, {x -> 1}}
+MinValue[(x-1)^2+3,x] => 3
+ArgMin[(x-1)^2+3,x] => 1
+ArgMax[-(x-1)^2+3,x] => 1
+Maximize[{x,x<=3},x] => {3, {x -> 3}}
+Simplify[Sqrt[x^2],Assumptions->x<0] => -x
+Simplify[Sqrt[x^2],Element[x,Reals]] => Abs[x]
+Simplify[Sin[n Pi],Element[n,Integers]] => 0
+Simplify[Cos[2 n Pi],Element[n|m,Integers]] => Cos[2*Pi*n]
+Refine[Abs[x],x>0] => x
+Assuming[x>0&&y>0,Simplify[Sqrt[x^2 y^2]]] => x*y
+Sum[k,{k,3,1}] => 0
+Sum[k,{k,1,10,3}] => 22
+Sum[k,{k,{2,5}}] => 7
+Sum[i j,{i,3},{j,i}] => 25
+Sum[k,{k,n}] => n*(1 + n)/2
+Sum[k^2,{k,1,n}] => n*(1 + n)*(1 + 2*n)/6
+Sum[1/k^2,{k,1,Infinity},Method->"Automatic"] => Pi^2/6
+Product[k,{k,3,1}] => 1
+Product[i+j,{i,2},{j,2}] => 72
+Table[i,{i,5,1}] => {}
+Table[i,{i,5,1,-1}] => {5, 4, 3, 2, 1}
+Table[x,3] => {x, x, x}
+Table[i j,{i,2},{j,i}] => {{1}, {2, 4}}
+Table[k^2,{k,{1,5,7}}] => {1, 25, 49}
+Count[{{1,2},{3}},_List] => 2
+Count[{1,2,3},_Integer] => 3
+Cases[{{1,2},{3,4}},{a_,b_}->a+b] => {3, 7}
+MemberQ[{1,2},3] => False
+FreeQ[x^2,2] => False
+FreeQ[{a,b},List] => False
+FreeQ[Sin[x],Sin] => False
+FreeQ[Sin[x],Cos] => True
+{a,b}=={a,b} => True
+{1,2}=={1,3} => False
+{1,2}=={1,2,3} => False
+1==1==1 => True
+1<2<3 => True
+3>2>2 => False
+a===a => True
+1===1.0 => True
+2/4===1/2 => True
+x+y===y+x => True
+Sqrt[8]===2Sqrt[2] => True
+Max[{1,2},{5}] => 5
+Max[{{1,7},{3}}] => 7
+Max[a,b] => Max[a, b]
+Max[2,Sqrt[5]] => Sqrt[5]
+Min[x,Infinity] => Min[Infinity, x]
+QuantityMagnitude[Quantity[3,"Kilometers"],"Meters"] => 3000
+QuantityMagnitude[UnitConvert[Quantity[1,"Miles"],"Meters"]] => 201168/125
+Quantity[1,"Meters"]+Quantity[1,"Centimeters"]==Quantity[101,"Centimeters"] => True
+Quantity[2,"Meters"]*Quantity[3,"Seconds"] => Quantity[6, "Meters"*"Seconds"]
+Variance[{Quantity[1,"Meters"],Quantity[2,"Meters"]}] => Quantity[1/2, "Meters"^2]
+RotationMatrix[t,{0,0,1}] => {{Cos[t], -Sin[t], 0}, {Sin[t], Cos[t], 0}, {0, 0, 1}}
+RotationMatrix[t,{0,0,2}] => {{Cos[t], -Sin[t], 0}, {Sin[t], Cos[t], 0}, {0, 0, 1}}
+Transpose[{{1,2}}] => {{1}, {2}}
+Dot[{1,2},{3,4}] => 11
+{{1,2},{3,4}}.{{1,0},{0,1}} => {{1, 2}, {3, 4}}
+{1,2}.{{1,2},{3,4}} => {7, 10}
+Cross[{1,0,0},{0,1,0}] => {0, 0, 1}
+Inverse[{{1,2},{3,4}}] => {{-2, 1}, {3/2, -1/2}}
+Eigenvalues[{{2,0},{0,2}}] => {2, 2}
+MatrixPower[{{2,0},{0,3}},-1] => {{1/2, 0}, {0, 1/3}}
+Normalize[{3,4}] => {3/5, 4/5}
+Normalize[{0,0}] => {0, 0}
+Outer[Times,{1,2},{3,4}] => {{3, 4}, {6, 8}}
+Grad[x^2 y,{x,y}] => {2*x*y, x^2}
+Div[{x^2,y^2},{x,y}] => 2*x + 2*y
+Curl[{-y,x,0},{x,y,z}] => {0, 0, 2}
+Laplacian[x^2+y^2,{x,y}] => 4
+Log[2,8] => 3
+Log[10,1000] => 3
+Log[8,2] => 1/3
+Gamma[0] => ComplexInfinity
+Gamma[-3/2] => 4*Sqrt[Pi]/3
+Zeta[-1] => Zeta[-1]
+Zeta[1] => Zeta[1]
+Erf[1] => Erf[1]
+Binomial[5,7] => 0
+Binomial[-2,3] => -4
+Binomial[5/2,2] => 15/8
+Factorial[-1] => ComplexInfinity
+Factorial[1/2] => Sqrt[Pi]/2
+(-1)! => ComplexInfinity
+0^0 => Indeterminate
+1/0 => ComplexInfinity
+Infinity-Infinity => Indeterminate
+0*Infinity => Indeterminate
+Infinity/Infinity => Indeterminate
+1/Infinity => 0
+Infinity+5 => Infinity
+-Infinity<3 => True
+Exp[-Infinity] => 0
+ArcTan[Infinity] => Pi/2
+Tanh[Infinity] => 1
+Log[0] => -Infinity
+(-8)^(2/3) => (-8)^(2/3)
+(-1)^(1/2) => Sqrt[-1]
+(-2)^3 => -8
+2^-1 => 1/2
+4^(1/2) => 2
+8^(2/3) => 4
+(x^2)^(1/2) => Abs[x]
+Sqrt[x]^2 => Sqrt[x]^2
+Simplify[Sqrt[x]^2,x>=0] => x
+Sqrt[x^2]/.x->-3 => 3
+Abs[-x] => Abs[x]
+Abs[x y] => Abs[x*y]
+Sign[0] => 0
+Sign[{-1,2}] => {-1, 1}
+1/{2,4} => {1/2, 1/4}
+{1,2}^2 => {1, 4}
+{1,2}+{3,4} => {4, 6}
+{1,2}+1 => {2, 3}
+2{1,2} => {2, 4}
+x=3;x^2+x => 12
+x=3;y=x+1;x=5;y => 4
+f[x_]:=x^2;f[3] => 9
+f[x_]=x^2;x=2;f[5] => 25
+f[x_,y_]:=x-y;f[5,3] => 2
+f=#^2&;f[4] => 16
+f=Function[t,t^2];f[4] => 16
+f=Function[{s,t},s-t];f[4,1] => 3
+(#1-#2&)[5,3] => 2
+(#^2)&[3] => 9
+(#^2)&/@{1,2} => {1, 4}
+Module[{a=1,b=2},a+b] => 3
+Module[{a=1},b=a+1;b*2] => 4
+With[{a=1},a+x] => 1 + x
+Block[{x=3},x^2] => 9
+a=1;b=2;a+b => 3
+{p,q}={3,4};p q => 12
+x+y/.{x->1,y->x} => 1 + x
+x+y/.x->y/.y->2 => 4
+{x,y}/.{{x->1,y->2},{x->3,y->4}} => {{1, 2}, {3, 4}}
+x^2/.x->-2 => 4
+a b/.a b->c => c
+Sin[x]/.Sin->Cos => Cos[x]
+x>1/.x->2 => True
+Quiet[1/0] => ComplexInfinity
+Not[a<b] => b <= a
+!(a<b&&c>d) => b <= a || c <= d
+a&&True => a
+a||True => True
+And[True,x>1] => 1 < x
+N[1/3] => 0.33333333333333333
+N[1/3,5] => 0.33333
+N[Pi] => 3.1415926535897932
+N[{1/3,Sqrt[2]}] => {0.33333333333333333, 1.414213562373095}
+N[x/3] => 0.33333333333333333*x
+0.1+0.2 => 0.3
+0.1*3-0.3 => 0
+1/3.0 => 1/3
+2.0^0.5 => Sqrt[2]
+1.0 => 1
+3.0*2 => 6
+100. => 100
+.5+.25 => 0.75
+1.5*^-3 => 0.0015
+2.5e3 => 2500
+1e-3 => 1/1000
+
+# Far from 1, as with SI units. A fixed cut-off for "that is 0" once gave wrong answers here
+Reduce[Sin[x*10^-310]*10^310 >= 0 && 0<=x<=13/4, x] => 0 <= x <= 13/4 ## Proven
+Reduce[Sin[x] > 10^-80 && 0<=x<=1, x] => 1*^-80 < x <= 1 ## without a short name is rounded
+Minimize[{10^-12*(Cos[5 x] + x^2/10), -3<=x<=3}, x] => {-9.6083491927623101322*^-13, {x -> -0.62333136299652527222}} ## lower by more than 9.60835e-32
+MinValue[{10^-20*(x^4-3x^2), -3<=x<=3}, x] => -9/400000000000000000000 ## Proven: nothing that fits is lower.
+Minimize[{(x-1)^2*10^-120, 0<=x<=3}, x] => {0, {x -> 1}} ## Proven: nothing that fits is lower.
+MinValue[{x, x >= 10^-30}, x] => 1/1000000000000000000000000000000 ## Proven: nothing that fits is lower.
+Minimize[{4*10^-21 ((3*10^-10/r)^12 - (3*10^-10/r)^6), r>0}, r] => {-1/1000000000000000000000, {r -> 3*2^(1/6)/10000000000}} ## Proven: nothing that fits is lower.
+Minimize[{x + 10^-40/x, x>0}, x] => {1/50000000000000000000, {x -> 1/100000000000000000000}} ## Proven: nothing that fits is lower.
+Minimize[{10^12 + x^4 - 3x^2, -3<=x<=3}, x] => {3999999999991/4, {x -> -Sqrt[6]/2}} ## Proven: nothing that fits is lower.
+FindRoot[10^-200*(Cos[x]-x), {x, 1}] => {x -> 0.73908513321516064166}
+NSolve[10^-200*(Cos[x]-x) == 0 && 0<x<2, x] => {{x -> 0.73908513321516064}} ## no root is missing
+FindRoot[Exp[x] == 2, {x, 300}] => {x -> 0.69314718055994530942}
+FindRoot[(x-1)^2, {x, 3}] => {x -> 1}
+Sum[UnitStep[k-10]/2^k, {k,0,Infinity}] => 1/512
+Sum[10^-30*(-1)^k/k, {k,1,Infinity}] => -Log[2]/1000000000000000000000000000000
+NIntegrate[10^-200*Sin[x]^2, {x,0,3}] => 1.5698538745497314682*^-200
+NIntegrate[x, {x,-3/2,3/2}] => 0
+D[x^(10^30), x] => 1000000000000000000000000000000*x^999999999999999999999999999999
+
+# Where the slope turns settles these, with or without limits
+Maximize[{x Exp[-x], x>0}, x] => {1/E, {x -> 1}} ## Proven: nothing that fits is higher.
+Maximize[{x^3/(Exp[x]-1), x>0}, x] => {1.4214354727477367351, {x -> 2.8214393721220788934}} ## Proven: nothing that fits is higher by more than
+Minimize[{x - Log[x], x>0}, x] => {1, {x -> 1}} ## Proven: nothing that fits is lower.
+Minimize[{x^2 - Log[x], x>0}, x] => {1/2 + Log[2]/2, {x -> Sqrt[2]/2}} ## Proven: nothing that fits is lower.
+Maximize[{Log[x]/x, x>0}, x] => {1/E, {x -> E}} ## Proven: nothing that fits is higher.
+Minimize[{1/x^12 - 1/x^6, x>0}, x] => {-1/4, {x -> 2^(1/6)}} ## Proven: nothing that fits is lower.
+Maximize[{-p Log[p] - (1-p) Log[1-p], 0<p<1}, p] => {Log[2], {p -> 1/2}} ## Proven: nothing that fits is higher.
+Minimize[{x^x, x>0}, x] => {E^(-1/E), {x -> 1/E}} ## Proven: nothing that fits is lower.
+MinValue[{x Log[x], 0<=x<=1/10}, x] => -Log[10]/10 ## Proven: nothing that fits is lower.
+MinValue[{Sin[x]/x, 0<=x<=1}, x] => Sin[1] ## Proven: nothing that fits is lower.
+MaxValue[{Sin[x]/x, 0<x<=1}, x] => 1 ## but never quite
+Minimize[{Exp[-x], x>0}, x] => {0, {x -> Infinity}} ## but never quite
+Minimize[{x + Sin[x], x>=0}, x] => {0, {x -> 0}} ## Proven: nothing that fits is lower.
+Minimize[Sqrt[1+x^2] - x/2, x] => {Sqrt[3]/2, {x -> Sqrt[3]/3}} ## Proven: nothing that fits is lower.
+Minimize[Exp[x] + Exp[-2x], x] => {3*2^(1/3)/2, {x -> Log[2]/3}} ## Proven: nothing that fits is lower.
+Minimize[{x Sin[x], 0<=x<=10}, x] => {10*Sin[10], {x -> 10}} ## Proven: nothing that fits is lower
+Minimize[{Exp[1/x], 1<=x<=2}, x] => {Sqrt[E], {x -> 2}} ## Proven: nothing that fits is lower.
+MaxValue[{x^2, 0<=x<3}, x] => 9 ## never there
+MinValue[{x-1/3, 0<=x<1/3||1/3<x<=1}, x] => -1/3 ## Proven: nothing that fits is lower.
+Resolve[ForAll[x, x>0, x Exp[-x] <= 1/E]] => True ## Proven: every place where its slope turns was found
+Resolve[ForAll[x, x>0, x Exp[-x] < 1/E]] => False
+Resolve[ForAll[x, x>0, Log[x] <= x/3 + 1/10]] => True
+Resolve[ForAll[x, x>0, Log[x] <= x/3 + 9/100]] => False ## It fails at
+Resolve[ForAll[x, Exp[x] >= 1 + x]] => True
+Resolve[ForAll[x, x>=4, Sqrt[x] <= x-1]] => True
+Resolve[ForAll[x, x>=2, Sqrt[x] <= x-1]] => False ## It fails at
+Reduce[Exp[x] > 10 x, x] => x < 0.11183255915896296483 || 3.5771520639572972184 < x
+Reduce[x Exp[-x] > 1/10 && x>1, x] => 1 < x < 3.5771520639572972184
+Reduce[Log[x] < x - 1, x] => 0 < x < 1 || 1 < x ## Proven
+Reduce[Exp[x] <= 1 + x, x] => x == 0 ## Proven
+Reduce[Sin[x] > x && x > -5, x] => -5 < x < 0 ## Proven
+Reduce[x + Cos[x] > 0, x] => -0.73908513321516064166 < x
+Reduce[Tanh[x] > 1/2, x] => Log[3]/2 < x ## Proven
+Reduce[Exp[-x] < 10^-3, x] => 3*Log[10] < x ## Proven
+Solve[Exp[x] == 10 x, x] => {{x -> 0.11183255915896296483}, {x -> 3.5771520639572972184}} ## no root is missing
+Solve[x^2 == 2^x, x] => {{x -> -0.76666469596212309311}, {x -> 2}, {x -> 4}} ## no root is missing
+Solve[Cos[x] == x, x] => {{x -> 0.73908513321516064166}} ## no root is missing
+Solve[ArcTan[x] == x/2, x] => {{x -> -2.3311223704144226137}, {x -> 0}, {x -> 2.3311223704144226137}} ## no root is missing
+Solve[Log[x] == 1/x, x] => {{x -> 1.7632228343518967102}} ## no root is missing
+
+# Exponentials against powers
+Limit[Exp[x]/x^3, x->Infinity] => Infinity
+Limit[Exp[x]-x^5, x->Infinity] => Infinity
+Limit[3 (Exp[x]-1)-x Exp[x], x->Infinity] => -Infinity
+Limit[(Exp[x]+Exp[2x])/(3 Exp[2x]-x^9), x->Infinity] => 1/3
+Limit[Exp[-1/x]/x^3, x->0, Direction->"FromAbove"] => 0
+Limit[Exp[1/x] x, x->0] => Indeterminate ## from above it is Infinity, from below 0
+Limit[Exp[x]/x^x, x->Infinity] => 0
+Limit[Sinh[x]/Exp[x], x->Infinity] => 1/2
+Limit[Exp[-x] Log[x]^3, x->Infinity] => 0
+Limit[Exp[x+1/x]-Exp[x], x->Infinity] => ! none found
+
+# How far rounding can go
+Resolve[ForAll[x, Floor[x] <= x]] => True ## Proven
+Resolve[ForAll[x, Floor[x] > x - 1]] => True ## Proven
+Resolve[ForAll[x, Ceiling[x] <= x]] => False ## It fails at
+Resolve[ForAll[x, Abs[Round[8 x]/8 - x] <= 1/16]] => True ## Proven
+Resolve[ForAll[x, Abs[Round[8 x]/8 - x] < 1/16]] => False
+Resolve[ForAll[{x,s}, s > 0, Abs[s Round[x/s] - x] <= s/2]] => True ## Proven
+Resolve[ForAll[{x,y}, y > 0, x - y Floor[x/y] < y]] => True ## Proven
+Resolve[ForAll[x, 0<=x<=2, 2 Floor[x] <= x]] => False ## It fails at x = 1.
+
+# 10^x is one part, and answers put it and logs back together
+Log[1000] => 3*Log[10]
+Simplify[Log[10] - Log[2]] => Log[5]
+Integrate[1/x, {x, 3, 1000}] => Log[1000/3]
+(1+7/100)^t => (107/100)^t
+1000 (1+5/100/12)^(12 t) => 1000*(241/240)^(12*t)
+Solve[(1+7/100)^t == 2, t] => {{t -> Log[2]/Log[107/100]}}
+Solve[10^(2x) - 3 10^x + 2 == 0, x] => {{x -> 0}, {x -> Log[2]/Log[10]}}
+Solve[10^x == a && a > 0, x] => {{x -> Log[a]/Log[10]}}
+Solve[6^x + 2^x == 40, x] => {{x -> 2}} ## no root is missing
+Solve[1000 (1+r/12)^60 == 2000 && r>0, r] => {{r -> -12 + 12*2^(1/60)}}
+Solve[x^2 == a && a > 0, x] => {{x -> -Sqrt[a]}, {x -> Sqrt[a]}}
+Solve[a (x-b)^2 == c && a>0 && c>0, x] => {{x -> b - Sqrt[c/a]}, {x -> b + Sqrt[c/a]}}
+
+# A number where no exact form exists
+NSum[1/k^2, {k,1,Infinity}] => 1.6449340668482264
+NSum[1/k^3 + 1/2^k, {k,1,Infinity}] => 2.2020569031595943
+N[Sum[1/(k^2+k+1), {k,1,Infinity}]] => 0.79814728056269018091
+N[Integrate[Exp[-x^3] Sin[x], {x,0,2}]] => 0.40442070802169129009
+
+# Pasted code ends in ; and may start with return
+x = 3; x^2; => 9
+return - 1 => -1 + return
+return -x => -x
+
+# Factors longer than x + 1, and large ones
+Factor[x^6 + 2 x^3 - x^2 + 1] => (1 + x + x^3)*(1 - x + x^3)
+Factor[x^24-1] => (-1 + x)*(1 + x)*(1 + x + x^2)*(1 + x^2)*(1 + x^4)*(1 - x + x^2)*(1 - x^2 + x^4)*(1 - x^4 + x^8)
+Factor[x^12+x+1] => 1 + x + x^12
+Factor[Expand[(7 x^2+123456789012345678901 x+3)(x^2-7 x+98765432109876543210)]] => (3 + 123456789012345678901*x + 7*x^2)*(98765432109876543210 - 7*x + x^2)
+Factor[Expand[(x-123456789012)(x+5/77777777777)(x^2+1)]] => (-123456789012 + x)*(1 + x^2)*(5 + 77777777777*x)/77777777777
+Solve[2*(x/10^20)^4 - (x/10^20)^3 + 2*(x/10^20) - 3 == 0 && x > 0, x] => {{x -> 100000000000000000000}}
+N[Solve[2*(x/10^36)^4 - (x/10^36)^3 + 2*(x/10^36) - 5 == 0 && x > 0, x], 12] => {{x -> 1.21543038314*^36}}
+
+# Limits very close together, or very far out
+Reduce[x > 1 && x < 1 + 10^-60 && Sin[x] > 0, x] => 1 < x < 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000
+Reduce[-10^140 <= x <= 0 && Sin[x/10^140] < 0, x] => -100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 <= x < 0
+Reduce[x > 1 && x < 1 + 10^-150 && Sin[x] > 0, x] => ! too close together to tell apart
+Limit[Sin[1+x]/(x-1), x->1, Direction->"FromAbove"] => Infinity
+Resolve[ForAll[x, -3<=x<=-1, 10^25*(-x^2-3x) > 0]] => False ## It fails at x = -3.
+Resolve[ForAll[x, -3<x<=-1, 10^25*(-x^2-3x) > 0]] => True ## Proven
+Eigenvalues[10^(-8)*{{4,-1},{-1,4}}] => {1/20000000, 3/100000000}
+Eigenvalues[{{-5,1},{1,2}}] => {-3/2 - Sqrt[53]/2, -3/2 + Sqrt[53]/2}
+
+# Names people reach for first
+NMinimize[{x^4 - 3 x^2 + x, -5 <= x <= 5}, x] => {-3.513905038934789, {x -> -1.3008395659415771}}
+NMaxValue[{x Exp[-x], x > 0}, x] => 0.36787944117144232
+NArgMin[(x - 1)^2 + (y - Pi)^2, {x, y}] => {1, 3.1415926535897932}
+FindMinimum[x^4 - 3 x^2 + x, {x, 1}] => ! Use NMinimize or NMaximize
+LinearOptimization[x + y, {x + 2 y >= 3, x >= 0, y >= 0}, {x, y}] => {x -> 0, y -> 3/2}
+NLimit[Sin[x]/x, x -> 0] => 1
+D[x^2 y, {{x, y}, 2}] => {{2*y, 2*x}, {2*x, 0}}
+Hessian[x^2 y, {x, y}] => {{2*y, 2*x}, {2*x, 0}}
+Jacobian[{x y, x + y}, {x, y}] => {{y, x}, {1, 1}}
+Numerator[(x + 1)/(x - 1)] => 1 + x
+Denominator[(x + 1)/(x - 1)] => -1 + x
+Apart[(x^3 + 1)/((x - 1) (x + 2)^2)] => 1 + 2/(9*(-1 + x)) + 7/(3*(2 + x)^2) - 29/(9*(2 + x))
+Collect[(a x + b) (x + a) + b x, x] => a*b + a*x^2 + x*(2*b + a^2)
+Exponent[x^3 + x, x] => 3
+Exponent[0, x] => -Infinity
+PolynomialQuotient[x^3 + 1, x + 1, x] => 1 - x + x^2
+PolynomialRemainder[x^3 + 2, x + 1, x] => 1
+PolynomialGCD[x^2 - 1, x^3 - 1] => -1 + x
+PolynomialLCM[x^2 - 1, x - 1] => (-1 + x)*(1 + x)
+Resultant[x - 3, x^3 - 2 x^2 - x + 5, x] => 11
+Resultant[x^2 - a, x - b, x] => -a + b^2
+Discriminant[2 x^3 - x + 1, x] => -100
+TrigExpand[Sin[2 x + y]] => 2*Cos[x]*Cos[y]*Sin[x] + Cos[x]^2*Sin[y] - Sin[x]^2*Sin[y]
+TrigReduce[Sin[x]^2 Cos[y]] => Cos[y]/2 - Cos[2*x + y]/4 - Cos[2*x - y]/4
+InterpolatingPolynomial[{{0, 1}, {1, 3}, {2, 7}}, x] => 1 + x + x^2
+Fit[{{0, 1}, {1, 3}, {2, 6}}, {1, x}, x] => 5/6 + 5*x/2
+FindFit[{{0, 1}, {1, 3}, {2, 5}}, a x + b, {a, b}, x] => {a -> 2, b -> 1}
+FunctionDomain[Log[x^2 - 1]/x, x] => x < -1 || 1 < x
+ArcLength[{Cos[t], Sin[t], 2 t}, {t, 0, 2 Pi}] => 2*Sqrt[5]*Pi
+Eigenvectors[{{2, 1, 0}, {1, 2, 1}, {0, 1, 2}}] => {{1, Sqrt[2], 1}, {-1, 0, 1}, {1, -Sqrt[2], 1}}
+Eigensystem[{{2, 0, 0}, {0, 3, 4}, {0, 4, 9}}] => {{11, 2, 1}, {{0, 1, 2}, {1, 0, 0}, {0, -2, 1}}}
+Eigensystem[{{1, 1}, {0, 1}}] => {{1, 1}, {{1, 0}, {0, 0}}}
+CharacteristicPolynomial[{{a, b}, {c, d}}, x] => x^2 + a*d - a*x - b*c - d*x
+RowReduce[{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}] => {{1, 0, -1}, {0, 1, 2}, {0, 0, 0}}
+MatrixRank[{{1, 2}, {2, 4}}] => 1
+NullSpace[{{1, 2, 3}, {2, 4, 6}}] => {{-3, 0, 1}, {-2, 1, 0}}
+NullSpace[{{1, 0}, {0, 1}}] => {}
+LeastSquares[{{1, 0}, {1, 1}, {1, 2}}, {1, 3, 6}] => {5/6, 5/2}
+SingularValueList[{{1, 2}, {3, 4}}] => {Sqrt[15 + Sqrt[221]], Sqrt[15 - Sqrt[221]]}
+PositiveDefiniteMatrixQ[{{2, 1}, {0, 2}}] => True
+PositiveDefiniteMatrixQ[{{1, 2}, {2, 1}}] => False
+SymmetricMatrixQ[{{1, 2}, {2, 1}}] => True
+OrthogonalMatrixQ[{{0, -1}, {1, 0}}] => True
+VectorAngle[{1, 0}, {1, 1}] => Pi/4
+Projection[{1, 2, 3}, {1, 1, 1}] => {2, 2, 2}
+KroneckerProduct[{{1, 0}, {0, 1}}, {{1, 2}, {3, 4}}] => {{1, 2, 0, 0}, {3, 4, 0, 0}, {0, 0, 1, 2}, {0, 0, 3, 4}}
+KroneckerDelta[2, 2, 2] => 1
+KroneckerDelta[1, 2] => 0
+EuclideanDistance[{0, 0}, {3, 4}] => 5
+ManhattanDistance[{0, 0}, {3, -4}] => 7
+SquaredEuclideanDistance[{0, 0}, {3, 4}] => 25
+EulerMatrix[{a, b, c}] => {{Cos[a]*Cos[b]*Cos[c] - Sin[a]*Sin[c], -Cos[a]*Cos[b]*Sin[c] - Cos[c]*Sin[a], Cos[a]*Sin[b]}, {Cos[a]*Sin[c] + Cos[b]*Cos[c]*Sin[a], Cos[a]*Cos[c] - Cos[b]*Sin[a]*Sin[c], Sin[a]*Sin[b]}, {-Cos[c]*Sin[b], Sin[b]*Sin[c], Cos[b]}}
+EulerMatrix[{a, b, c}, {1, 2, 3}] => {{Cos[b]*Cos[c], -Cos[b]*Sin[c], Sin[b]}, {Cos[a]*Sin[c] + Cos[c]*Sin[a]*Sin[b], Cos[a]*Cos[c] - Sin[a]*Sin[b]*Sin[c], -Cos[b]*Sin[a]}, {-Cos[a]*Cos[c]*Sin[b] + Sin[a]*Sin[c], Cos[a]*Sin[b]*Sin[c] + Cos[c]*Sin[a], Cos[a]*Cos[b]}}
+RollPitchYawMatrix[{a, b, c}] => {{Cos[a]*Cos[b], -Cos[b]*Sin[a], Sin[b]}, {Cos[a]*Sin[b]*Sin[c] + Cos[c]*Sin[a], Cos[a]*Cos[c] - Sin[a]*Sin[b]*Sin[c], -Cos[b]*Sin[c]}, {-Cos[a]*Cos[c]*Sin[b] + Sin[a]*Sin[c], Cos[a]*Sin[c] + Cos[c]*Sin[a]*Sin[b], Cos[b]*Cos[c]}}
+RollPitchYawMatrix[{a, b, c}, {1, 2, 3}] => {{Cos[b]*Cos[c], -Cos[a]*Sin[c] + Cos[c]*Sin[a]*Sin[b], Cos[a]*Cos[c]*Sin[b] + Sin[a]*Sin[c]}, {Cos[b]*Sin[c], Cos[a]*Cos[c] + Sin[a]*Sin[b]*Sin[c], Cos[a]*Sin[b]*Sin[c] - Cos[c]*Sin[a]}, {-Sin[b], Cos[b]*Sin[a], Cos[a]*Cos[b]}}
+RotationMatrix[{{1, 2, 2}, {2, 1, -2}}] => {{4/9, -1/9, 8/9}, {-7/9, 4/9, 4/9}, {-4/9, -8/9, 1/9}}
+RotationMatrix[{{1, 0}, {-1, 0}}] => {{-1, 0}, {0, -1}}
+Covariance[{1, 2, 3}, {2, 4, 7}] => 5/2
+Correlation[{1, 2, 3}, {2, 4, 7}] => 5*Sqrt[57]/38
+RootMeanSquare[{1, 2, 3}] => Sqrt[42]/3
+GeometricMean[{2, 8}] => 4
+HarmonicMean[{1, 2, 4}] => 12/7
+GCD[-12, 18] => 6
+LCM[-4, 6] => 12
+PrimeQ[97] => True
+PrimeQ[2^89 - 1] => True
+PrimeQ[1] => False
+FactorInteger[360] => {{2, 3}, {3, 2}, {5, 1}}
+FactorInteger[-12] => {{-1, 1}, {2, 2}, {3, 1}}
+Divisors[12] => {1, 2, 3, 4, 6, 12}
+PowerMod[3, 100, 7] => 4
+PowerMod[3, -1, 7] => 5
+ModularInverse[4, 6] => ! 4 has no inverse for 6
+Fibonacci[10] => 55
+Fibonacci[-6] => -8
+IntegerDigits[13, 2] => {1, 1, 0, 1}
+IntegerDigits[13, 2, 8] => {0, 0, 0, 0, 1, 1, 0, 1}
+FromDigits[{1, 1, 0, 1}, 2] => 13
+BitAnd[12, 10] => 8
+BitXor[5, -3] => -8
+BitNot[5] => -6
+BitShiftLeft[3, 4] => 48
+EvenQ[6] => True
+Divisible[12, 5] => False
+EvenQ[n] => ! EvenQ needs plain whole numbers here, not n. Use Z3 to ask about every whole number
+ArcCot[-2] => -ArcTan[1/2]
+ArcCot[0] => Pi/2
+ArcSec[-2] => 2*Pi/3
+ArcCsc[2] => Pi/6
+ArcCoth[2] => ArcTanh[1/2]
+IntegerPart /@ {1.7, -1.7, 3, Pi} => {1, -1, 3, 3}
+FractionalPart[-5/2] => -1/2
+Ramp[-3] => 0
+Rescale[5, {0, 10}] => 1/2
+Rescale[x, {a, b}, {0, 100}] => 100*(-a + x)/(-a + b)
+Haversine[Pi/3] => 1/4
+PossibleZeroQ[Sqrt[2] Sqrt[3] - Sqrt[6]] => True
+Beta[1/2, 1/2] => Pi
+Binomial[n, 2] => n*(-1 + n)/2
+Sum[x^k/k!, {k, 0, Infinity}] => E^x ## Proven
+Sum[k^2 x^k/k!, {k, 1, Infinity}] => E^x*x*(1 + x)
+Sum[x^k/(k + 1)!, {k, 0, Infinity}] => (-1 + E^x)/x
+
+# Random numbers
+PDF[NormalDistribution[m, s], x] => Sqrt[2]*E^(-(-m + x)^2/(2*s^2))/(2*Sqrt[Pi]*s)
+PDF[PoissonDistribution[m], k] => Piecewise[{{E^(-m)*m^k/k!, 0 <= k}}, 0] ## for whole k
+PDF[BinomialDistribution[n, p], 2] => Piecewise[{{n*p^2*(-1 + n)*(1 - p)^(-2 + n)/2, 2 <= n}}, 0]
+PDF[BinomialDistribution[5, 1/2], 7] => 0
+CDF[NormalDistribution[0, 1], x] => 1/2 + Erf[Sqrt[2]*x/2]/2
+CDF[UniformDistribution[{a, b}], x] => Piecewise[{{(-a + x)/(-a + b), a <= x <= b}, {1, b < x}}, 0]
+CDF[PoissonDistribution[2], 3] => 19/(3*E^2)
+SurvivalFunction[ExponentialDistribution[1/3], 2] => 1/E^(2/3)
+Mean[GeometricDistribution[1/4]] => 3
+Variance[BinomialDistribution[n, p]] => n*p*(1 - p)
+Variance[DiscreteUniformDistribution[{1, 6}]] => 35/12
+StandardDeviation[NormalDistribution[m, s]] => s
+Median[ExponentialDistribution[2]] => Log[2]/2
+Quantile[NormalDistribution[0, 1], 95/100] => 1.6448536269514727149
+Quantile[PoissonDistribution[3], 1/2] => 3
+Quantile[NormalDistribution[0, 1], 2] => ! A share lies between 0 and 1, not at 2
+Probability[x > 1, x \[Distributed] NormalDistribution[0, 1]] => 1/2 - Erf[Sqrt[2]/2]/2
+NProbability[x > 1, x \[Distributed] NormalDistribution[]] => 0.15865525393145705
+Probability[x > 1, x \[Distributed] NormalDistribution[m, s]] => 1/2 - Erf[Sqrt[2]*(1 - m)/(2*s)]/2
+Probability[Abs[x] > 2, x \[Distributed] NormalDistribution[m, s]] => 1 + Erf[Sqrt[2]*(-2 - m)/(2*s)]/2 - Erf[Sqrt[2]*(2 - m)/(2*s)]/2
+Probability[x == 2, x \[Distributed] NormalDistribution[0, 1]] => 0
+Probability[x > 3, x \[Distributed] PoissonDistribution[2]] => 1 - 19/(3*E^2)
+Probability[x >= 1, x \[Distributed] BinomialDistribution[n, p]] => 1 - (1 - p)^n
+Probability[2 < x < 3, x \[Distributed] PoissonDistribution[2]] => 0
+Probability[Mod[x, 2] == 0, x \[Distributed] DiscreteUniformDistribution[{1, 6}]] => 1/2
+Probability[x > 5 \[Conditioned] x > 2, x \[Distributed] ExponentialDistribution[1/3]] => 1/E
+Expectation[x^2, x \[Distributed] PoissonDistribution[m]] => m + m^2
+Expectation[x^2, x \[Distributed] BinomialDistribution[20, p]] => 20*p + 380*p^2 ## takes 0 <= p as given
+Expectation[(x - m)^4, x \[Distributed] NormalDistribution[m, s]] => 3*s^4
+Expectation[Max[x, 0], x \[Distributed] NormalDistribution[m, s]] => m/2 + m*Erf[Sqrt[2]*m/(2*s)]/2 + Sqrt[2]*E^(-m^2/(2*s^2))*s/(2*Sqrt[Pi])
+Expectation[x \[Conditioned] x > 0, x \[Distributed] NormalDistribution[0, 1]] => Sqrt[2]/Sqrt[Pi]
+NExpectation[Cos[x], x \[Distributed] NormalDistribution[0, 1]] => 0.60653065971263342
+Probability[x > y, {x \[Distributed] NormalDistribution[0, 1], y \[Distributed] NormalDistribution[0, 1]}] => ! More than one random number
+CauchyDistribution[0, 1] => ! CauchyDistribution is not covered here
+
+# Areas of a formula that changes on the way, cut where it does
+Integrate[Max[x, 0], {x, -1, 2}] => 2 ## Derived exactly
+Integrate[Max[x, 0] Exp[-x^2/2], {x, -Infinity, Infinity}] => 1
+Integrate[Clip[x, {0, 1}], {x, -1, 2}] => 3/2
+Integrate[Clip[x, {0, a}], {x, -3, 1}, Assumptions -> 0 < a < 1] => a - a^2/2
+Integrate[Max[x - a, 0], {x, 0, 1}, Assumptions -> 0 < a < 1] => (-1 + a)^2/2
+Integrate[Max[x - a, 0], {x, 0, 1}] => ! Integrate: The answer depends on whether a is above 0. Say which in Assumptions
+Integrate[Abs[x], {x, 2, -1}] => -5/2
+Integrate[Max[x, Abs[x - 1]], {x, -2, 3}] => 35/4 ## Derived exactly
+Integrate[Piecewise[{{x, x < 1}, {2, x < 3}}, 0], {x, 0, 5}] => 9/2
+Integrate[Min[1, 1/x^2], {x, -Infinity, Infinity}] => 4
+Integrate[Abs[Sin[x]] Exp[-x], {x, 0, 2 Pi}] => E^(-2*Pi)*(1 + E^Pi)^2/2
+Integrate[Boole[1000 < x < 2000], {x, 0, Infinity}] => 1000
+Integrate[Boole[x^2 + y^2 < r^2], {x, -r, r}, {y, -r, r}, Assumptions -> r > 0] => Pi*r^2
+Integrate[Abs[x - y], {x, 0, 1}, {y, 0, 1}] => 1/3
+Integrate[Max[x - 5, x + 2] Exp[-x^2], {x, -Infinity, -1}] => -1/(2*E) + Sqrt[Pi] - Sqrt[Pi]*Erf[1]
+Integrate[0*x, {x, -1, 2}] => 0
+NIntegrate[Max[x, 0] Exp[-x^2/2], {x, -Infinity, Infinity}] => 1
+
+# A wave without limits repeats, so one full turn stands for all of it
+Minimize[Sin[x], x] => {-1, {x -> -Pi/2}} ## Proven: nothing that fits is lower.
+MaxValue[Sin[x] + Sin[2 x], x] => Sqrt[6]*Sqrt[69 + 11*Sqrt[33]]/16
+NMinimize[Sin[x], x] => {-1, {x -> -1.5707963267948966}}
+Resolve[ForAll[x, Sin[x] + Cos[x] <= Sqrt[2]]] => True ## Proven
+Resolve[Exists[x, Sin[x] + Cos[x] > 3/2]] => False ## Proven
+Resolve[ForAll[t, 2 Sin[2 Pi 3 t] + Sin[2 Pi 5 t] <= 3]] => True ## Proven
+Resolve[ForAll[x, Tan[x]^2 >= 0]] => False ## one has none where x == -Pi/2 || x == Pi/2
+Minimize[Cos[2 x] + x^2, x] => {0.5792021049470533089, {x -> -0.94774713351699047357}}
+
+# Odd inputs for the names above
+NMinimize[x, x] => {-Infinity, {x -> Indeterminate}}
+Resultant[0, x, x] => 0
+RotationMatrix[{{1, 0}, {0, 0}}] => ! A vector of length 0 has no direction
+RotationMatrix[{{1, 0, 0}, {-1, 0, 0}}] => ! The vectors point in opposite directions, so there is more than one such rotation
+HarmonicMean[{0, 1}] => 0
+FactorInteger[(10^12 + 39) (10^12 + 61)] => {{1000000000039, 1}, {1000000000061, 1}}
+Fibonacci[10^9] => ! covers counts from 0 to 100000 here
+BitShiftLeft[1, 10^9] => ! covers counts from 0 to 100000 here
+Divisors[0] => ! Every number divides 0
+PowerMod[2, -1, 4] => ! 2 has no inverse for 4
+PDF[NormalDistribution[0, -1], 0] => ! NormalDistribution needs 0 < -1
+PDF[BinomialDistribution[5, 2], 2] => ! BinomialDistribution needs 2 <= 1
+CDF[BinomialDistribution[5, 1], 4] => 0
+Expectation[1/x, x \[Distributed] ExponentialDistribution[1]] => ! does not settle
+FindFit[{{0, 1}, {1, 3}, {2, 9}}, a Exp[b x], {a, b}, x] => ! FindFit with a letter that is not a plain weight is not covered here
+Eigenvectors[{{0, -1}, {1, 0}}] => {} ## only the real ones are listed
+PositiveDefiniteMatrixQ[{{a, 0}, {0, a}}] => ! whether a is above 0 is not known
+FunctionDomain[Sqrt[-x^2 - 1], x] => False
+FunctionDomain[x^2, x] => True
+Integrate[Abs[Sin[x]], {x, 0, Infinity}] => ! does not settle
+Integrate[Boole[Sin[x] > 1/2], {x, 0, 100}] => 32*Pi/3
+Integrate[Max[x/10^30 - 1, 0], {x, 0, 3 10^30}] => 2000000000000000000000000000000
+
+# The same limit given twice, or an equation that others already say
+Minimize[{x^2 + (y - 1/3)^2, x >= 1, 2 x >= 2}, {x, y}] => {1, {x -> 1, y -> 1/3}} ## Proven: nothing that fits is lower.
+Minimize[{x + (y - Pi)^2, x >= 0, x^3 >= 0}, {x, y}] => {0, {x -> 0, y -> Pi}} ## Proven: nothing that fits is lower.
+Minimize[{x + y + z^2 - z/3, x >= 0, y >= 0, x + y >= 0}, {x, y, z}] => {-1/36, {x -> 0, y -> 0, z -> 1/6}} ## Proven: nothing that fits is lower.
+Minimize[{x^2 + y^2, x + y == 1, x + y >= 1}, {x, y}] => {1/2, {x -> 1/2, y -> 1/2}} ## Proven: nothing that fits is lower.
+Minimize[{x^2 + y^2, x + y == 1, 2 x + 2 y == 2}, {x, y}] => {1/2, {x -> 1/2, y -> 1/2}} ## Proven: nothing that fits is lower.
+Minimize[{x^2 + y^2, x + y == 1, 2 x + 2 y == 3}, {x, y}] => ! No point fits the conditions
+Minimize[{x^2 + y^2, x >= 1, 2 x <= 2}, {x, y}] => {1, {x -> 1, y -> 0}} ## Proven: nothing that fits is lower.
+Minimize[{x^2 + y^2, x >= 1, 2 x < 2}, {x, y}] => ! No point fits the conditions
+Minimize[{x + y, x + y == 1}, {x, y}] => {1, {x -> 1, y -> 0}} ## Proven: the formula has this value at every point that fits.
+Minimize[{x + y^2, x == Sqrt[2] Sqrt[3], x >= Sqrt[6]}, {x, y}] => {Sqrt[6], {x -> Sqrt[6], y -> 0}} ## Proven: nothing that fits is lower.
+Minimize[{x + y^2, x == Sqrt[2] Sqrt[3], x > Sqrt[6]}, {x, y}] => ! No point fits the conditions
+Minimize[{y^2 - y/3, x^2 + y^2 == 1, 2 x^2 + 2 y^2 == 2}, {x, y}] => {-1/36, {x -> -Sqrt[35]/6, y -> 1/6}} ## Proven: nothing that fits is lower.
+
+# Best values on circles, balls and other regions without plain limits
+Maximize[{8 x y z, x^2 + y^2 + z^2 == 1, x > 0, y > 0, z > 0}, {x, y, z}] => {8*Sqrt[3]/9, {x -> Sqrt[3]/3, y -> Sqrt[3]/3, z -> Sqrt[3]/3}}
+MaxValue[{x y z, x^2 + y^2 + z^2 == 1}, {x, y, z}] => Sqrt[3]/9
+MaxValue[{x y z, x^2 + y^2 + z^2 <= 1}, {x, y, z}] => Sqrt[3]/9
+MaxValue[{x^2 y, x^2 + y^2 == 1}, {x, y}] => 2*Sqrt[3]/9
+MaxValue[{x^2 y^2, x^2 + 4 y^2 <= 1/100}, {x, y}] => 1/160000
+MinValue[{x^4 + y^4, x^2 + y^2 == 1}, {x, y}] => 1/2
+Minimize[{(x-2)^2 + (y-1/3)^2 + (z-1)^2, x^2 + y^2 + z^2 == 1}, {x, y, z}] => {55/9 - 2*Sqrt[46]/3, {x -> 3*Sqrt[46]/23, y -> Sqrt[46]/46, z -> 3*Sqrt[46]/46}} ## Proven: nothing that fits is lower.
+Maximize[{-4 x y, x^2 + x y + y^2 <= 1/4, 2 x + y >= 0}, {x, y}] => {1, {x -> 1/2, y -> -1/2}} ## Proven: nothing that fits is higher.
+FindInstance[-4 x y >= 1/4 && x^2 + x y + y^2 <= 1/4 && 2 x + y >= 0, {x, y}, Reals] => {{x -> 0.5, y -> -0.2}}
+Resolve[ForAll[{x, y}, x^2 + x y + y^2 <= 1, x + y <= 6/5], Reals] => True
+Minimize[{2 Pi r^2 + 2 Pi r h, Pi r^2 h == 355, r > 0, h > 0}, {r, h}] => {277.54502449419278161, {r -> 3.837215248015673028, h -> 7.6744304960313460561}}
+Minimize[{x y + 2 y z + 2 x z, x y z == 4, x > 0, y > 0, z > 0}, {x, y, z}] => {12, {x -> 2, y -> 2, z -> 1}}
+Minimize[{x^6 + y^6, x y == 1, x > 0}, {x, y}] => {2, {x -> 1, y -> 1}} ## Proven: nothing that fits is lower.
+Maximize[{-3 x^2 y^2, x^2 + y^2 <= 1}, {x, y}] => {0, {x -> 0, y -> 0}} ## Proven: nothing that fits is higher.
+Minimize[{2 x^2 y + 2 x^2 - x y - 2 x + 3 y^4 - y, -3 <= x <= 0, 0 <= y <= 1}, {x, y}] => {-3^(2/3)*2^(1/3)/8, {x -> 0, y -> 3^(2/3)*2^(1/3)/6}}
+
+# A sum of squares leaves nothing to search
+Minimize[(a + b + c - 1)^2 + (a + 2b + 4c - 3)^2 + (a + 3b + 9c - 2)^2 + (a + 4b + 16c - 5)^2, {a, b, c}] => {49/20, {a -> 5/4, b -> -3/20, c -> 1/4}} ## Proven: nothing that fits is lower.
+Minimize[x^2 + y^2 + z^2 - x/3 - y/7 - z/5, {x, y, z}] => {-1891/44100, {x -> 1/6, y -> 1/14, z -> 1/10}} ## Proven: nothing that fits is lower.
+Minimize[{x^2 + y^2 + z^2 + w^2 - x/3 - y/7 - z/5, x + y >= 1, z >= 1}, {x, y, z, w}] => {4663/4410, {x -> 23/42, y -> 19/42, z -> 1, w -> 0}} ## Proven: nothing that fits is lower.
+Minimize[{(x-2)^2 + (y-1/3)^2, x^2 + y^2 <= 1}, {x, y}] => {46/9 - 2*Sqrt[37]/3, {x -> 6*Sqrt[37]/37, y -> Sqrt[37]/37}} ## Proven: nothing that fits is lower.
+Maximize[{-2 x y z^2, x + y + z == 7, x >= 0, y >= 0, z >= 0}, {x, y, z}] => {0, {x -> 0, y -> 7/2, z -> 7/2}} ## Proven: nothing that fits is higher.
+
+# A turning matrix has a value at 0, and its speed needs no Abs
+MatrixExp[t {{0, -1}, {1, 0}}] => {{Cos[t], -Sin[t]}, {Sin[t], Cos[t]}}
+MatrixExp[{{0, -w}, {w, 0}} t] => {{Cos[t*w], -Sin[t*w]}, {Sin[t*w], Cos[t*w]}}
+MatrixExp[{{0, 1}, {-w^2, 0}} t] => {{Cos[t*w], Sin[t*w]/w}, {-w*Sin[t*w], Cos[t*w]}}
+MatrixExp[{{a, -b}, {b, a}}] => {{E^a*Cos[b], -E^a*Sin[b]}, {E^a*Sin[b], E^a*Cos[b]}}
+DSolve[{x''[t] == -w^2 x[t], x[0] == a, x'[0] == b}, x[t], t] => {{x[t] -> a*Cos[t*w] + b*Sin[t*w]/w}}
+DSolve[{x''[t] + 2 c x'[t] + (c^2 + w^2) x[t] == 0, x[0] == a, x'[0] == b}, x[t], t] => {{x[t] -> E^(-c*t)*(a*Cos[t*w] + (b + a*c)*Sin[t*w]/w)}}
+DSolve[{x''[t] + w^2 x[t] == Cos[w t], x[0] == 0, x'[0] == 0}, x[t], t] => {{x[t] -> t*Sin[t*w]/(2*w)}}
+DSolve[{x''[t] == -w^2 x[t], x[0] == Abs[w], x'[0] == 0}, x[t], t] => {{x[t] -> Abs[w]*Cos[t*w]}}
+
+# Two sides that match near 0 and part ways further out, or below 0, or only for a short stretch
+FullSimplify[Max[x, 10] == 10] => Max[10, x] == 10 ## not equal in general
+FullSimplify[Floor[x/10] == 0] => Floor[x/10] == 0 ## not equal in general
+FullSimplify[Mod[x, 10] == x, x > 0] => Mod[x, 10] == x ## not equal in general
+FullSimplify[Sign[x - 5] == -1] => Sign[-5 + x] == -1 ## not equal in general
+FullSimplify[Clip[x, {-5, 5}] == x] => Max[-5, Min[5, x]] == x ## not equal in general
+FullSimplify[Round[x/100] == 0] => Round[x/100] == 0 ## not equal in general
+FullSimplify[If[3 < x < 31/10, 1, 0] == 0] => Piecewise[{{1, 3 < x < 31/10}}, 0] == 0 ## not equal in general
+FullSimplify[Piecewise[{{x, x > 5}}, 0] == 0] => Piecewise[{{x, 5 < x}}, 0] == 0 ## not equal in general
+FullSimplify[Mod[x, 2 Pi] == x, 0 < x < 7] => Mod[x, 2*Pi] == x ## not equal in general
+FullSimplify[ArcSin[Sin[x]] == x] => ArcSin[Sin[x]] == x ## not equal in general
+FullSimplify[ArcTan[Cos[x], Sin[x]] == x] => ArcTan[Cos[x], Sin[x]] == x ## not equal in general
+FullSimplify[Sqrt[Cos[x/10]^2] == Cos[x/10]] => Abs[Cos[x/10]] == Cos[x/10] ## not equal in general
+FullSimplify[Floor[x + 1/2] == Round[x]] => Floor[1/2 + x] == Round[x] ## not equal in general
+FullSimplify[Floor[x + 1/2] == Round[x], x > 35/2] => Floor[1/2 + x] == Round[x] ## not equal in general
+FullSimplify[Ceiling[x] == Floor[x] + 1] => Ceiling[x] == 1 + Floor[x] ## not equal in general
+FullSimplify[Ceiling[x] == Floor[x] + 1, x > 25] => Ceiling[x] == 1 + Floor[x] ## not equal in general
+FullSimplify[Min[x, y, 20] == Min[x, y]] => Min[20, x, y] == Min[x, y] ## not equal in general
+FullSimplify[Abs[x - 8] == 8 - x] => Abs[-8 + x] == 8 - x ## not equal in general
+FullSimplify[Sqrt[a^2] == a] => Abs[a] == a ## not equal in general
+FullSimplify[2 ArcTan[x] == ArcTan[2 x/(1 - x^2)], x > 0] => 2*ArcTan[x] == ArcTan[2*x/(1 - x^2)] ## not equal in general
+FullSimplify[ArcTan[a] + ArcTan[1/a] == Pi/2] => ArcTan[a] + ArcTan[1/a] == Pi/2 ## not equal in general
+
+# These hold only where both sides have a value, and the answer says where that is
+FullSimplify[Log[x^2] == 2 Log[x]] => 0 < x ## the answer says where that is
+FullSimplify[Sqrt[x] Sqrt[y] == Sqrt[x y]] => 0 <= x && 0 <= y ## the answer says where that is
+FullSimplify[x^(1/3) == CubeRoot[x]] => 0 <= x ## the answer says where that is
+
+# These do hold everywhere they are asked about
+FullSimplify[Mod[x + 1, 1] == Mod[x, 1]] => True
+FullSimplify[If[x > y, x, y] == Max[x, y]] => True
+FullSimplify[Max[x, y] == (x + y + Abs[x - y])/2] => True
+FullSimplify[ArcCos[Cos[x]] == x, 0 <= x <= Pi] => True
+FullSimplify[ArcSin[Sin[x]] == x, -Pi/2 <= x <= Pi/2] => True
+FullSimplify[Mod[x, 2 Pi] == x, 0 <= x < 2 Pi] => True
+FullSimplify[Log[x^2] == 2 Log[x], x > 0] => True
+FullSimplify[Sqrt[x^2 + 6 x + 9] == x + 3, x > 0] => True
+FullSimplify[ArcTan[a] + ArcTan[1/a] == Pi/2, a > 0] => True
+
+# An area that only holds for some values of a letter names one where it does not
+Integrate[x^n, {x, 0, 1}] => ! It depends on the letters. At n = -1.539176 no area was found. Say which values they can have in Assumptions
+Integrate[x^n, {x, 0, 1}, Assumptions -> n > -1] => 1/(1 + n)
+Integrate[1/(x - a), {x, 0, 1}] => ! It depends on the letters. At a = 0.47633 no area was found. Say which values they can have in Assumptions
+Integrate[1/(x - a)^2, {x, 0, 1}] => ! It depends on the letters. At a = 0.47633 no area was found. Say which values they can have in Assumptions
+Integrate[1/(x - a)^2, {x, 0, 1}, Assumptions -> a > 1] => 1/(-a + a^2)
+Integrate[1/(1 + a x), {x, 0, 1}] => ! It depends on the letters. At a = -1.539176 no area was found. Say which values they can have in Assumptions
+Integrate[Tan[x], {x, 0, t}] => ! It depends on the letters. At t = 1.819588 no area was found. Say which values they can have in Assumptions
+Integrate[Sec[x]^2, {x, 0, t}] => ! It depends on the letters. At t = 1.819588 no area was found. Say which values they can have in Assumptions
+Integrate[1/x^2, {x, -1, t}] => ! It depends on the letters. At t = 0.819588 no area was found. Say which values they can have in Assumptions
+Integrate[1/x, {x, 1, t}] => Log[t]
+Integrate[1/x, {x, a, b}] => ! It depends on the letters. At a = -1.096548, b = 0.49383 no area was found. Say which values they can have in Assumptions
+Integrate[Abs[x], {x, -1, a}] => ! The answer depends on whether 0 is above a. Say which in Assumptions
+Integrate[Abs[x], {x, -2, a}, Assumptions -> -2 < a < 0] => 2 - a^2/2
+Integrate[Abs[x], {x, -1, a}, Assumptions -> a > 0] => 1/2 + a^2/2
+Integrate[Sqrt[a^2 - x^2], {x, 0, a}] => Pi*a^2/4 ## only where 0 < a
+Integrate[Sqrt[a^2 - x^2], {x, 0, a}, Assumptions -> a < 0] => -Pi*a^2/4
+Integrate[Sqrt[x], {x, 0, t}] => 2*t^(3/2)/3 ## only where 0 < t
+Integrate[Exp[-a x], {x, 0, Infinity}] => ! No exact form found. If it depends on the letters, say which values they can have in Assumptions
+Integrate[Exp[-a x], {x, 0, Infinity}, Assumptions -> a > 0] => 1/a
+
+# The sign of a letter decides a limit, so it is asked for
+Limit[Tanh[(a - 3) x], x -> Infinity] => ! none found for Tanh[x*(-3 + a)]. If it depends on the letters, say which values they can have in Assumptions
+Limit[Tanh[a x], x -> Infinity, Assumptions -> a > 0] => 1
+Limit[Tanh[a x], x -> Infinity, Assumptions -> a < 0] => -1
+Limit[Erf[(a - 3) x], x -> Infinity] => ! none found for Erf[x*(-3 + a)]. If it depends on the letters, say which values they can have in Assumptions
+Limit[Exp[-a x], x -> Infinity] => ! none found for E^(-a*x). If it depends on the letters, say which values they can have in Assumptions
+Limit[(1 + a/x)^x, x -> Infinity] => E^a
+Limit[(x^2 - a^2)/(x - a), x -> a] => 2*a
+
+# Where an answer with letters has no real value, it says so and the range gives the other form
+DSolve[{y''[t] == a y[t], y[0] == 1, y'[0] == 0}, y[t], t] => {{y[t] -> Cos[t*Sqrt[-a]]}} ## no real value where 0 < a
+Assuming[a > 0, DSolve[{y''[t] == a y[t], y[0] == 1, y'[0] == 0}, y[t], t]] => {{y[t] -> E^(-Sqrt[a]*t)/2 + E^(Sqrt[a]*t)/2}}
+DSolve[{x''[t] + 2 c x'[t] + w^2 x[t] == 0, x[0] == a, x'[0] == b}, x[t], t] => {{x[t] -> E^(-c*t)*(a*Cos[t*Sqrt[-c^2 + w^2]] + (b + a*c)*Sin[t*Sqrt[-c^2 + w^2]]/Sqrt[-c^2 + w^2])}} ## no real value where -c^2 + w^2 <= 0
+RSolve[{u[n + 2] == 2 a u[n + 1] - u[n], u[0] == 1, u[1] == a}, u[n], n] => {{u[n] -> Cos[n*ArcCos[a]]}} ## no real value where a < -1 || 1 < a
+Eigenvalues[{{0, a}, {1, 0}}] => {-Sqrt[a], Sqrt[a]} ## no real value where a < 0
+Eigenvalues[{{a, b}, {b, c}}] => {a/2 + c/2 - Sqrt[a^2 + 4*b^2 + c^2 - 2*a*c]/2, a/2 + c/2 + Sqrt[a^2 + 4*b^2 + c^2 - 2*a*c]/2}
+MatrixExp[{{0, 1}, {a, 0}}] => {{Cos[Sqrt[-a]], Sin[Sqrt[-a]]/Sqrt[-a]}, {a*Sin[Sqrt[-a]]/Sqrt[-a], Cos[Sqrt[-a]]}} ## no real value where 0 <= a
+
+# A peak too sharp to come across from the ends
+Integrate[1/(x^2 + 1/1000000), {x, -1, 1}] => 2000*ArcTan[1000]
+Integrate[1/((x - 1/3)^2 + 1/10000), {x, 0, 1}] => 100*ArcTan[100/3] + 100*ArcTan[200/3]
+Integrate[1/(x^2 + e), {x, -1, 1}, Assumptions -> 0 < e < 1/1000] => 2*ArcTan[1/Sqrt[e]]/Sqrt[e]
+
+# The definition of a slope, with a letter that is only known to some digits
+Limit[(Sqrt[a + x] - Sqrt[a])/x, x -> 0] => 1/(2*Sqrt[a])
+Limit[(ArcSin[a + x] - ArcSin[a])/x, x -> 0] => 1/Sqrt[1 - a^2]
+Limit[((a + x)^(1/3) - a^(1/3))/x, x -> 0] => 1/(3*a^(2/3))
+Limit[(a^(b + x) - a^b)/x, x -> 0] => a^b*Log[a]
+D[ArcSin[a], a] => 1/Sqrt[1 - a^2]
+
+# f - g is 0 for two forms of one thing
+FullSimplify[Abs[a b] - Abs[a] Abs[b]] => 0
+FullSimplify[Floor[2 x] - Floor[x] - Floor[x + 1/2]] => 0
+FullSimplify[Max[a, b] - (a + b + Abs[a - b])/2] => 0
+FullSimplify[ArcTan[x] + ArcTan[1/x] - Pi/2, x > 0] => 0
+FullSimplify[ArcTan[x] + ArcTan[1/x] - Pi/2] => -Pi/2 + ArcTan[x] + ArcTan[1/x]
+FullSimplify[Log[x^2] - 2 Log[x]] => 0 ## no value where x <= 0
+FullSimplify[ArcTan[1/2] + ArcTan[1/3] - Pi/4] => 0
+FullSimplify[Max[x, 10] - 10] => -10 + Max[10, x]
+
+# Whole letters: a remainder is followed until it comes round
+FullSimplify[Mod[n^12, 13] == 1, Element[n, Integers] && n > 0] => Mod[n^12, 13] == 1 ## not equal in general
+FullSimplify[Mod[n^138, 139] == 1, Element[n, Integers] && n > 0] => Mod[n^138, 139] == 1 ## not equal in general
+FullSimplify[Mod[n^4002, 4003] == 1, Element[n, Integers] && n > 0] => Mod[n^4002, 4003] == 1
+FullSimplify[Mod[n^7 - n, 7], Element[n, Integers]] => 0
+FullSimplify[Mod[a^12 b^12, 13] == 1, Element[a, Integers] && Element[b, Integers] && a > 0 && b > 0] => Mod[a^12*b^12, 13] == 1 ## not equal in general
+FullSimplify[Mod[(a + b)^5 - a^5 - b^5, 5] == 0, Element[a, Integers] && Element[b, Integers]] => True
+FullSimplify[Mod[2 n, 360] == 2 Mod[n, 180], Element[n, Integers]] => True
+# Edges that are not straight lines in the letter
+FullSimplify[Sqrt[x^2 - (3/2) x + 9/16] == x - 3/4, 7/40 < x < 1000] => Abs[-3 + 4*x]/4 == -3/4 + x ## not equal in general
+FullSimplify[Sqrt[(x^2 - 100 x + 2499)^2] == x^2 - 100 x + 2499] => Abs[2499 - 100*x + x^2] == (-51 + x)*(-49 + x) ## not equal in general
+FullSimplify[Abs[x^3 - 1000 x^2 + 1] == 1000 x^2 - 1 - x^3, 0 < x < 1000] => Abs[1 - 1000*x^2 + x^3] == -1 + 1000*x^2 - x^3 ## not equal in general
+FullSimplify[Floor[x^2] == 0, -1 < x < 10001/10000] => Floor[x^2] == 0 ## not equal in general
+FullSimplify[Max[x^2, x] == x^2, x > 999/1000] => Max[x, x^2] == x^2 ## not equal in general
+FullSimplify[Max[x^2, x] == x^2, x > 1] => True
+FullSimplify[10^70 Sqrt[(x - 1)^2] - 10^70 (x - 1) + 1 == 0, x > 1] => False ## the sides always differ
+FullSimplify[Mod[x, 1] + Tanh[x + 200] == Mod[x, 1] + 1, x > 0] => False ## the sides always differ
+# Numbers far longer than the digits kept
+N[Sin[E^200], 20] => -0.81559757475265142779
+N[Mod[E^300, 7], 20] => 3.3130281206253761032
+
+# A negative power in a unit string is an expression
+UnitConvert[Quantity[2,"m*s^-2"],"m/s^2"] => Quantity[2, "m/s^2"]
+UnitConvert[Quantity[2,"m*s^-2"],"m"] => ! Cannot turn
+UnitConvert[Quantity[2,"cm^(-2)"],"1/m^2"] => Quantity[20000, "1/m^2"]
+UnitConvert[Quantity[2,"m^p"],"one"] => ! numeric exponent
+UnitConvert[Quantity[2,"m^4294967296"],"one"] => ! Unit exponent
+Quantity[2,"m^2147483647*m"] => ! Unit exponent
+
+# A certain number of successes has only one possible outcome
+Quantile[BinomialDistribution[5,0],1] => 0
+Quantile[BernoulliDistribution[0],1] => 0
+Quantile[BinomialDistribution[5,1],0] => 5
+Expectation[x^2,x \[Distributed] BinomialDistribution[5,0]] => 0
+Expectation[7+x,x \[Distributed] BernoulliDistribution[0]] => 7
+
+# Names in generated code must stay distinct
+Rust["shadow",{Sin[x],Sin[x]+part0},{x,0,1},{part0,1,2}] => ...
+Rust["unused",x,{x,0,1},{y,0,1}] => ...
+Rust["f32",x,{x,0,1}] => ...
+Rust["kw",type+1,{type,1,2}] => ! Rust name
+Rust["match",x,{x,0,1}] => ! Rust function name
+Rust["same",x,{x,0,1},{x,1,2}] => ! more than one range
+Samples[x,{x,0,1},{x,1,2}] => ! more than one range
+
+# A removable singularity still matters to a claim
+Resolve[ForAll[x,1/x==1/x],Reals] => False
+Resolve[ForAll[x,x/x==1],Reals] => False
+Resolve[ForAll[x,Log[x]-Log[x]==0],Reals] => False
+Resolve[ForAll[x,Exp[Log[x]]==x]] => False
+Resolve[ForAll[x,x==0,x^0==1]] => False
+Resolve[Exists[x,1/x==1/x && x==0],Reals] => False
+Reduce[Sqrt[x]^2==x,x,Reals] => 0 <= x
+FullSimplify[Sign[x]==x/Abs[x]] => x != 0 ## the answer says where that is
+FullSimplify[x/x==1] => x != 0 ## the answer says where that is
+FullSimplify[Sqrt[x]==Sqrt[x]] => 0 <= x ## the answer says where that is
+Rust["flat",x/x,{x,-1,1}] => ! no finite value
+Resolve[ForAll[x,Sin[ArcSin[x]]==x]] => False
+Solve[x/x==1+x,x] => {}
+Solve[x/x==x,x] => {{x -> 1}}
+Resolve[ForAll[x,FullSimplify[x/x]==1]] => False
+Resolve[ForAll[x,x!=0,x/x==1]] => True
+Resolve[ForAll[x,x==0||x/x==1]] => True
+FullSimplify[x/x==1,x>0] => True
+FindInstance[x==0&&x/x==1,x] => {}
+x/x => x/x
+N[] => ! N needs 1 input
+
+# The pole and the peak lie between sample points
+Rust["hidden",1/(x-1/3),{x,0,1}] => ! no finite value
+Samples[1/(x-1/3),{x,0,1}] => ! no finite value
+Samples[1+Exp[100-10^8*(x-1/3)^2],{x,0,1},"f32"] => ! f32
+Samples[10^-400 x,{x,1,2}] => ! round to zero
+Rust["tiny",Exp[-x],{x,800,900}] => ! round to zero
+Rust["condition",If[1/(x-1/3)>0,x,1],{x,0,1}] => ! no finite value
+Rust["wide",x,{x,-10^308,10^308}] => ...
+Rust["big_power",x^3000000000,{x,1,1}] => ! range of Rust powi
+Rust["flip",x,{x,1+10^-30,1}] => ! upside down
+Rust["single",x,{x,0,1},"f32","f64"] => ! one precision
+Samples[x,{x,0,1},"f32","f64"] => ! one precision
+Samples[x,{x,1+10^-30,1}] => ! upside down
+
+# At ArcSin[1/3] the maximum is 10^-30, even though the samples give zero
+FullSimplify[Max[0,1/10^30-(Sin[x]-1/3)^2]==0] => ! not settled
+FullSimplify[Max[0,1/10^30-(Sin[x]-1/3)^2]!=0] => ! not settled
+PossibleZeroQ[Max[0,1/10^30-(Sin[x]-1/3)^2]] => ! not settled
+FullSimplify[Max[0,1/10^30-(Sin[x]-1/3)^2]] => Max[0,... ## not settled
+
+# A statement that is right wherever it has a value gives that condition. True means everywhere
+FullSimplify[(x^2-1)/(x-1) == x+1] => x != 1
+FullSimplify[(x^2-1)/(x-1) == x+1, x > 1] => True
+FullSimplify[(x^2-1)/(x-1) == x+2] => False ## the sides always differ
+FullSimplify[1/x - 1/(x+1) == 1/(x(x+1))] => x != -1 && x != 0
+FullSimplify[Tan[x] == Sin[x]/Cos[x]] => Cos[x] != 0
+FullSimplify[Tan[x] == Sin[x]/Cos[x], 0<=x<=1] => True
+FullSimplify[Tan[x] == Sin[x]/Cos[x], 0<=x<=2] => Cos[x] != 0
+FullSimplify[Sin[2x] == 2 Tan[x]/(1+Tan[x]^2)] => Cos[x] != 0
+FullSimplify[Tan[x+y] == (Tan[x]+Tan[y])/(1-Tan[x]Tan[y])] => ... ## both sides are the same
+FullSimplify[ArcSin[x] + ArcCos[x] == Pi/2] => -1 <= x <= 1
+FullSimplify[ArcSin[x] + ArcCos[x] == Pi/2, -1<=x<=1] => True
+FullSimplify[Log[x y] == Log[x]+Log[y]] => 0 < x && 0 < y
+FullSimplify[Log[x y] == Log[x]+Log[y], x>0 && y>0] => True
+FullSimplify[x/x != 1] => False
+FullSimplify[x/x != 2] => x != 0
+FullSimplify[x/x == 1 && x > 0] => x != 0 && 0 < x
+Simplify[x^2/x == 2] => x == 2
+Simplify[x^2/x == 0] => False
+Simplify[(x^2-1)/(x-1) == 3] => 1 + x == 3
+Simplify[{x/x == 1, x^2/x}] => {x != 0, x}
+FullSimplify[Mod[x, m] == x - m Floor[x/m]] => m != 0
+FullSimplify[(f[x]+1)^2 == f[x]^2+2f[x]+1] => True
+
+# The short form of an expression, with a note on what it loses
+Simplify[(x^2-1)/(x-1)] => 1 + x ## the input has no value where x == 1
+Simplify[x^2/x] => x ## the input has no value where x == 0
+Cancel[(x^2-1)/(x-1)] => 1 + x ## the input has no value where x == 1
+Expand[(x+1)^2/(x+1)] => 1 + x ## the input has no value where x == -1
+Factor[(x^2-1)/(x-1)] => 1 + x ## the input has no value where x == 1
+Simplify[Sin[x]/Tan[x], 0<=x<=2] => Cos[x] ## the input has no value where
+(x^2-1)/(x-1) // Simplify // N => 1 + x ## the input has no value where x == 1
+
+# A solver or a claim still sees the gap
+Solve[Simplify[x/x]==1+x,x] => {}
+Resolve[ForAll[x,Cancel[x/x]==1]] => False
+Resolve[ForAll[x,FullSimplify[x/x==1]]] => False
+s = Simplify[(x^2-1)/(x-1)]; D[s, x] => 1 ## the input has no value where x == 1
+
+# Slope 0 all the way and one matching value make two forms the same. No sample decides it
+FullSimplify[ArcTan[x] + ArcTan[1/x] == Pi/2, x > 0] => True
+FullSimplify[ArcTan[x] + ArcTan[1/x] == Pi/2, x < 0] => False ## the sides always differ
+FullSimplify[ArcSinh[x] == Log[x + Sqrt[x^2+1]]] => True
+FullSimplify[ArcTanh[x] == Log[(1+x)/(1-x)]/2, -1<x<1] => True
+FullSimplify[ArcCosh[x] == Log[x+Sqrt[x^2-1]], x>=1] => True
+FullSimplify[ArcTan[x] == ArcSin[x/Sqrt[1+x^2]]] => True
+FullSimplify[2 ArcTan[x] == ArcTan[2x/(1-x^2)], -1<x<1] => True
+FullSimplify[2 ArcTan[x] == ArcTan[2x/(1-x^2)], x > 1] => False ## the sides always differ
+FullSimplify[Log[Cosh[x]+Sinh[x]] == x] => True
+FullSimplify[ArcSin[x] == ArcTan[x/Sqrt[1-x^2]], -1<x<1] => True
+FullSimplify[ArcCos[x] == 2 ArcTan[Sqrt[(1-x)/(1+x)]], -1<x<=1] => True
+
+# Whole parts
+FullSimplify[Ceiling[x] == -Floor[-x]] => True
+FullSimplify[Floor[x + 3] == Floor[x] + 3] => True
+FullSimplify[Floor[2x] == Floor[x] + Floor[x + 1/2]] => True
+FullSimplify[Floor[3x] == Floor[x] + Floor[x + 1/3] + Floor[x + 2/3]] => True
+FullSimplify[Floor[2x] == 2 Floor[x]] => Floor[2*x] == 2*Floor[x] ## not equal in general
+FullSimplify[Floor[x + y] == Floor[x] + Floor[y]] => Floor[x + y] == Floor[x] + Floor[y] ## not equal in general
+FullSimplify[Mod[x + m, m] == Mod[x, m], m > 0] => True
+FullSimplify[Mod[2x, 2] == 2 Mod[x, 1]] => True
+FullSimplify[Mod[-x, 1] == 1 - Mod[x, 1]] => Mod[-x, 1] == 1 - Mod[x, 1] ## not equal in general
+FullSimplify[Mod[n^2 + n, 2] == 0, Element[n, Integers]] => True
+FullSimplify[Sign[x] Abs[x] == x] => True
+N[Log[Cosh[-200]+Sinh[-200]]] => -200
+
+# A Sign, a test or a turn is followed through every case it can have
+FullSimplify[Sign[x] Abs[x] == x] => True
+FullSimplify[Sign[x y] == Sign[x] Sign[y]] => True
+FullSimplify[Sign[x-y] Abs[y-x] == x-y] => True
+FullSimplify[Sign[x]^2 == 1] => Sign[x]^2 == 1 ## At x = 0
+FullSimplify[Sign[x]^2 == 1, x != 0] => True
+FullSimplify[If[x > 0, 1, If[x < 0, -1, 0]] == Sign[x]] => True
+FullSimplify[If[x >= 0, 1, -1] == Sign[x]] => Piecewise[{{1, 0 <= x}}, -1] == Sign[x] ## At x = 0
+FullSimplify[If[x > y, x - y, y - x] == Abs[x - y]] => True
+FullSimplify[If[x > y, a, b] == If[y >= x, b, a]] => True
+FullSimplify[If[x < 0, 0, If[x > 1, 1, x]] == Clip[x, {0, 1}]] => True
+FullSimplify[If[x > 0, If[y > 0, 1, 2], 3] == If[x > 0 && y > 0, 1, If[x > 0, 2, 3]]] => True
+FullSimplify[If[a > b, If[a > c, a, c], If[b > c, b, c]] == Max[a, b, c]] => True
+FullSimplify[If[x > 0, 1/x, 0] x == If[x > 0, 1, 0]] => True
+FullSimplify[If[x > 0, 1/x, 0] x == If[x > 0, 1, 2]] => x*Piecewise[{{1/x, 0 < x}}, 0] == Piecewise[{{1, 0 < x}}, 2] ## not equal in general
+FullSimplify[If[x == 0, 1, x] == x] => Piecewise[{{1, x == 0}}, x] == x ## At x = 0
+FullSimplify[Sin[Mod[x, 2 Pi]] == Sin[x]] => True
+FullSimplify[Sin[Mod[x, Pi]] == Sin[x]] => Sin[Mod[x, Pi]] == Sin[x] ## not equal in general
+FullSimplify[Mod[x + Pi, 2 Pi] - Pi == x, -Pi <= x < Pi] => True
+FullSimplify[CubeRoot[(x+150)^3] == x+150] => True
+FullSimplify[ArcCosh[Cosh[x]] == Abs[x]] => True
+FullSimplify[ArcCosh[Cosh[x]] == x] => ArcCosh[Cosh[x]] == x ## not equal in general
+Simplify[Sqrt[x^2], x <= 0] => -x
+
+# A product is 0 where one of its parts is
+x/(x y) => x/(x*y)
+FullSimplify[a^3/Tanh[a] + 3/y == (a^3 y + 3 Tanh[a])/(y Tanh[a]), a > 0] => y != 0
+D[(2/3)*Sinh[x]/(x*y), x] => -2*Sinh[x]/(3*x^2*y) + 2*Cosh[x]/(3*x*y)
+
+# Everyday functions with a case for the bad place, or with results that fade to 0
+Rust["sinc", Piecewise[{{1, x == 0}}, Sin[x]/x], {x,-1,1}] => // Checked for x -1 to 1⏎// Near x = 0 the size was only sampled...
+Rust["unit", If[x^2+y^2 > 0, x/Sqrt[x^2+y^2], 0], {x,-10,10}, {y,-10,10}] => // Checked for x -10 to 10, y -10 to 10⏎// Near x = 0, y = 0 the size was only sampled...
+Rust["norm", If[a^2+b^2+c^2+d^2 > 10^-12, a/Sqrt[a^2+b^2+c^2+d^2], 0], {a,-1,1}, {b,-1,1}, {c,-1,1}, {d,-1,1}] => ...
+Rust["third", If[x == 1/3, 1, Sin[x-1/3]/(x-1/3)], {x,0,1}] => ...
+Rust["line", If[x == y, 1, Sin[x-y]/(x-y)], {x,-1,1}, {y,-1,1}] => // Checked for x -1 to 1, y -1 to 1⏎// Near x = 0, y = 0 and x = 1, y = 1 and other places the size was only sampled...
+Rust["bell", 1/(x^2 - x + 1), {x,-10,10}] => // Checked for x -10 to 10⏎pub fn bell...
+Rust["gauss", Exp[-x^2], {x,-30,30}] => // Checked for x -30 to 30⏎// Results too small for f64 come out as 0, such as at x = -30...
+Rust["decay", Exp[-5 t] Cos[3 t], {t,0,200}] => ...
+Rust["fading_wave", Exp[-c t] Cos[w t], {t,0,10}, {c,0,5}, {w,1/10,20}] => ...
+Rust["smooth", Clip[(x-a)/(b-a),{0,1}], {x,0,1}, {a,0,1/4}, {b,1/2,1}] => ...
+Rust["sech", 1/Cosh[x], {x,-800,800}] => ...
+Rust["acosh", ArcCosh[x], {x,1,10}] => ...
+Samples[Gamma[x], {x,1,3}] => {{{1.0}, {1.0}}, {{3.0}, {2.0}}, ... ## Only the samples of Gamma[x] were checked
+
+# These would give infinity or no number at some input
+Rust["sinc", Sin[x]/x, {x,-1,1}] => ! no finite value at x = 0
+Rust["pole", If[x == 0, 0, 1/x], {x,-1,1}] => ! too big for f64
+Rust["cosine", If[x == 0, 1/2, (1-Cos[x])/x^2], {x,-1,1}] => ! a step on the way there does not
+Rust["logistic", Exp[-x]/(1+Exp[-x]), {x,-1000,1000}] => ! a step on the way there does not
+Rust["far", Exp[x^2], {x,-30,30}] => ! too big for f64
+Rust["peak", Exp[1000-(x-1/3)^2*10^9], {x,0,1}] => ! too big for f64
+Rust["hyp", Sqrt[x^2+y^2], "f32", {x,0,10^20}, {y,0,10^20}] => ! a step on the way there does not
+Rust["test", If[Exp[x]-Exp[y] > 0, 1, 2], {x,0,1000}, {y,0,1000}] => ! fits in f64 at x = 1000, y = 1000, but a step on the way there does not
+Rust["asin", ArcSin[x], {x,0,2}] => ! no finite value
+Rust["circle", 1/(x^2+y^2-1), {x,0,2}, {y,0,2}] => ! no finite value
+Rust["stairs", Floor[x/1000] Exp[x], {x,0,999}] => ! a step on the way there does not
+
+# A function that calls itself without an end
+f[n_] := f[n+1]; f[1] => ! nests too deeply
+f = Function[x, f[x+1]]; f[1] => ! nests too deeply
+f[n_] := If[n == 0, 0, f[n-1] + 1]; f[5000] => 5000
+
+# Right at an edge, a rounded number must not decide which side it is on
+FullSimplify[1 == Floor[x/x]] => x != 0
+FullSimplify[3 == Floor[1/(x/(3*x))]] => x != 0
+FullSimplify[Mod[-x + x^2/x, 2] == 0] => x != 0
+FullSimplify[Mod[If[Sign[2] > y, x, x], 2/3] == Mod[x, 2/3]] => True
+FullSimplify[Sin[Mod[x, 2 Pi]] == Sin[x]] => True
+FullSimplify[Max[x, 1/3] == If[x > 1/3, x, 1/3]] => True
+FullSimplify[If[x <= x^2/Abs[x], 1, 2] == 1, x > 0] => True
+FullSimplify[0 < 10^-400] => True
+FullSimplify[0 < E^-1000] => True
+FullSimplify[Floor[x + 10^-20] == Floor[x]] => Floor[1/100000000000000000000 + x] == Floor[x] ## not equal in general
+FullSimplify[UnitStep[x - 1/3] == If[x > 1/3, 1, 0]] => UnitStep[-1/3 + x] == Piecewise[{{1, 1/3 < x}}, 0] ## At x = 1/3 the sides are 1 and 0
+FullSimplify[If[x < Sqrt[2], 1, 2] == If[x <= Sqrt[2], 1, 2]] => Piecewise[{{1, x < Sqrt[2]}}, 2] == Piecewise[{{1, x <= Sqrt[2]}}, 2] ## the sides are 2 and 1
+N[Floor[Sqrt[2]^2 + 10^-50], 20] => 2
+N[Floor[(Sqrt[2] + Sqrt[3])^2 - 2 Sqrt[6]], 20] => 5
+
+# A place without a value still counts when a function works it away
+FullSimplify[Det[{{1/x, 0}, {0, x}}] == 1] => x != 0
+Resolve[ForAll[x, Det[{{1/x, 0}, {0, x}}] == 1], Reals] => False ## one has none where x == 0
+Resolve[ForAll[x, x > 0, Det[{{1/x, 0}, {0, x}}] == 1], Reals] => True
+Det[{{1/x, 0}, {0, x}}] => 1 ## Det: the input has no value where x == 0
+Assuming[x > 0, Det[{{1/x, 0}, {0, x}}]] => 1
+FullSimplify[Norm[{x/x, 0}] == 1] => x != 0
+FullSimplify[{x/x, 1}.{1, 1} == 2] => x != 0
+Resolve[ForAll[x, Quotient[x/x, 1] == 1], Reals] => False
+OrthogonalMatrixQ[{{x/x, 0}, {0, 1}}] => x != 0
+FullSimplify[CubeRoot[(0/y)^3] == 0] => y != 0
+FullSimplify[Simplify[x/x] == 1] => x != 0
+D[Log[x], x] => 1/x ## D: the input has no value where x <= 0
+FullSimplify[D[Log[x], x] == 1/x] => 0 < x
+Resolve[ForAll[x, x > 0, D[Log[x], x] == 1/x], Reals] => True
+Solve[D[Log[x] - x, x] == 0, x] => {{x -> 1}}
+
+# In a condition one part can settle it, even next to a part without a value
+FullSimplify[If[x/x > 0, 1, 0] == 1] => x != 0
+FullSimplify[If[x > 1 && 1/x > 2, 1, 1] == 1] => True
+FullSimplify[If[x > 0 || 1/x > 2, 3, 3] == 3] => x != 0
+Reduce[If[x > 0 && 1/x < 2, 1, 0] == 1, x, Reals] => 1/2 < x
+
+# Never a value
+If[x > 0, 1/0, 2] => Piecewise[{{ComplexInfinity, 0 < x}}, 2]
+{1/0, 2} => {ComplexInfinity, 2}
+{1/0} => {ComplexInfinity}
+x == 1/0 => ! never has a value
+Resolve[ForAll[x, x < 1/0], Reals] => ! never has a value
+
+# A slope too small to show next to the rest still leads to the lowest place
+Minimize[{Exp[-1000 x] + y^2, 0 <= x <= 3 && -1 <= y <= 1}, {x, y}] => {1/E^3000, {x -> 3, y -> 0}} ## Proven: nothing that fits is lower.
+Minimize[{Exp[-10 x] y^2, 0 <= x <= 300 && 1 <= y <= 2}, {x, y}] => {1/E^3000, {x -> 300, y -> 1}} ## Proven: nothing that fits is lower.
+Minimize[{Exp[y - 1000 x], 0 <= x <= 3 && 0 <= y <= 1}, {x, y}] => {1/E^3000, {x -> 3, y -> 0}} ## Proven: nothing that fits is lower.
+Maximize[{Tanh[x] + Tanh[y], 0 <= x <= 1000 && 0 <= y <= 1000}, {x, y}] => {2*Tanh[1000], {x -> 1000, y -> 1000}} ## Proven: nothing that fits is higher.
+Minimize[{Exp[-x] + y^2, x > 0}, {x, y}] => {0, {x -> Infinity, y -> 0}} ## never quite
+MinValue[{Exp[-10^12 x^2], -2 <= x <= 1/4}, x] => 1/E^4000000000000 ## Proven: nothing that fits is lower.
+Minimize[{12 - (x + y) + 1 - Tanh[7 (-x - 2 y)], 2 <= x + y <= 12 && -3 <= -x - 2 y <= 47}, {x, y}] => {1 - Tanh[329], {x -> 71, y -> -59}}
+Minimize[{Abs[x + y - 12] + 1 - Tanh[7 (-x - 2 y)], 2 <= x + y <= 12 && -3 <= -x - 2 y <= 47}, {x, y}] => {1 - Tanh[329], {x -> 71, y -> -59}} ## the point fits every condition
+Minimize[{1 - Tanh[7 (-x - 2 y)] - x - y, x + y < 12 && -3 <= -x - 2 y <= 47}, {x, y}] => {-11 - Tanh[329], {x -> 71, y -> -59}} ## never there
+
+# Two sides that always differ
+Simplify[a/b + 1 == (a + 2 b)/b] => False ## the sides always differ
+Simplify[a/b + 1 != (a + 2 b)/b] => b != 0 ## the sides always differ
+Simplify[1 + x^2 != 0] => True ## the sides always differ
+
+# Too large or too close to 0 to write out is not the same as no value
+N[2^(10^20)] => ! 2^100000000000000000000 is too large to write out
+N[Exp[-10^13]] => ! 1/E^10000000000000 is too close to 0 to work out
+N[1.0000001^(10^13)] => 10^434294*2.8852837459043664
+Limit[Max[Exp[-x], Exp[-2 x]], x -> Infinity] => ! none found
+
+# A parent can have a gap of its own even when a child has one
+FullSimplify[Det[{{1/Log[x],0},{0,Log[x]}}]==1] => 0 < x && x != 1
+FullSimplify[Det[{{1/Log[x],0},{0,Log[x]}}]==1,x==1] => 0 < x && x != 1
+
+# The pole of Zeta survives cancellation
+FullSimplify[Zeta[x]==Zeta[x]] => x != 1
+FullSimplify[0*Zeta[x]==0] => x != 1
+FullSimplify[Zeta[1]==Zeta[1]] => ! never has a value
+
+# Constants have to exist before a comparison or Sign can cancel them
+FullSimplify[0*Log[-1]==0] => ! never has a value
+FullSimplify[Log[-1]-Log[-1]==0] => ! never has a value
+FullSimplify[0*ArcCos[3]<=1] => ! never has a value
+FullSimplify[Sign[Log[-1]] == -1] => ! never has a value
+FullSimplify[0*Zeta[1]==0] => ! never has a value
+
+# A small divisor is still nonzero
+Resolve[ForAll[x,x/Sin[2^-500]==x/Sin[2^-500]],Reals] => True
+Resolve[ForAll[x,x/(1-Tanh[1000])==x/(1-Tanh[1000])],Reals] => True
+Element[1/Sin[2^-500],Reals] => True
+
+# Record exclusions before the objective or a constraint cancels
+Minimize[{x/x,x==0},x] => ! No point fits
+Minimize[{x^2+1/x-1/x,x==0},x] => ! No point fits
+Minimize[{x,x/x==1 && 0<=x<=1},x] => {0, {x -> 0}} ## never there
+Minimize[{x^2,x/x==1},x] => {0, {x -> 0}} ## never there
+(x /. Last[Minimize[x/x,x]])!=0 => True
+Minimize[{x/x,x==0||x==2},x] => {1, {x -> 2}}
+
+# A condition outside the numeric range can still be true
+Minimize[{x, x==0 && Exp[10^13 x+10^13]>0 || x==2},x] => {0, {x -> 0}}
+Minimize[{x, x==0 && Exp[-10^13 x-10^13]>0 || x==2},x] => {0, {x -> 0}}
+Minimize[{x, x==0 && Sin[10^10000+x]<0 || x==2},x] => ! not settled
+
+# A unique point within a branch need not be unique overall
+Minimize[{x, x==0 || x==1},x] => {0, {x -> 0}} ## the point fits every condition
+Minimize[{If[x==0,2,1], x==0||x==1},x] => {1, {x -> 1}} ## the point fits every condition
+
+# A zero factor reaches the minimum even when another only tends to zero
+Minimize[{x^2 y^2, 0<x<1 && -1<=y<=1},{x,y}] => {0, {x -> 1/2, y -> 0}} ## the point fits every condition
+Minimize[{Exp[-x] y^2, 0<x<2 && -1<=y<=1},{x,y}] => {0, {x -> 1, y -> 0}} ## the point fits every condition
+Minimize[{x^2 y^2, -1<=x<=1 && 0<y<2},{x,y}] => {0, {x -> 0, y -> 1}} ## the point fits every condition
+
+# Matching rounded values do not prove a tie between branches
+Minimize[{If[x==0,2+Tanh[100000],2+Tanh[90000]],x==0||x==1},x] => {2 + Tanh[90000], {x -> 1}}
+Minimize[{If[x==0,Erf[1000],Erf[999]],x==0||x==1},x] => {Erf[999], {x -> 1}}
+Minimize[{If[x==0,Erf[999],Tanh[100000]],x==0||x==1},x] => ! too close
+Minimize[{If[x==0,-Tanh[90000],-Tanh[100000]],x==0||x==1},x] => {-Tanh[100000], {x -> 1}}
+
+# Cosh overflows here while its reciprocal still has significant digits
+Rust["sech_edge",1/Cosh[x],{x,710.6,711}] => // Checked for x 710.6 to 711⏎pub fn sech_edge...
+
+# Near a Gamma pole the argument must survive the shift by 1
+N[Gamma[2^-1000],20] => 1.0715086071862673209*^301
+
+Minimize[{x^2,Log[x]==Log[x]},x] => {0, {x -> 0}} ## never there
+Minimize[{x^2,1/x==1/x},x] => {0, {x -> 0}} ## never there
+
+# A constant expression can still be a whole exponent
+Element[(-2)^(Sin[1]^2+Cos[1]^2),Reals] => True
+FullSimplify[(-2)^(Sin[1]^2+Cos[1]^2) == -2] => True
+Element[(-2)^(Sin[1]^2+Cos[1]^2+1),Reals] => True
+
+# Each factor must have a value before the product cancels
+FullSimplify[Product[x/x,{i,1,2}]==1] => x != 0
+Resolve[ForAll[x,Product[x/x,{i,1,2}]==1]] => False
+
+# A logarithm cannot have base 1
+FullSimplify[Log[x,x]==1] => 0 < x && x != 1
+Resolve[ForAll[x, x>0, Log[x,x]==1]] => False
+FullSimplify[Log[x,1]==0] => 0 < x && x != 1
+
+# A fractional lower argument leaves the poles of Gamma[n+1]
+FullSimplify[Binomial[-1,1/2]==Binomial[-1,1/2]] => ! never has a value
+FullSimplify[0*Binomial[-1,1/2]==0] => ! never has a value
+Element[Binomial[-1,1/2],Reals] => False
+
+# The principal value of ArcCot at zero survives a symbolic argument
+FullSimplify[ArcCot[x]==ArcCot[x]] => True
+ArcCot[x]/.x->0 => Pi/2
+Resolve[ForAll[x,ArcCot[x]==ArcCot[x]]] => True
+
+Samples[If[x==2^-500,3,5],{x,0,1}] => {{{0.0}, {5.0}},...
+
+# An uncertain wrap must not make every nearby guard true
+FullSimplify[If[Mod[x,x/x]==1,0,4]==4,x>1/2] => True
+FullSimplify[If[x==0,0,4]==If[Floor[x]+Mod[x,x/x]-x==x,0,4],x>1/2] => True
+Samples[If[Mod[x,x/x]==1,0,4],{x,1,2}] => {{{1.0}, {4.0}}, {{2.0}, {4.0}},...
+Samples[If[Mod[x,x/x]==2^-500,0,4],{x,1,2}] => {{{1.0}, {4.0}}, {{2.0}, {4.0}},...
+
+# A claim that fails at one place only, right at an edge of the range
+Resolve[ForAll[{b, c}, c + b == 1 && 0 <= c, 0 < c + c^3], Reals] => False ## It fails at b = 1, c = 0
+Resolve[ForAll[{x, y}, x <= 0 && -2 <= x && y <= 2 && y + 3 x == 2, 0 < -x Exp[x] + (2 - y)^3], Reals] => False ## It fails at x = 0, y = 2
+Resolve[ForAll[{y, z}, 0 <= y <= 10 && 0 <= z && y^2 + z^2 == 0, 0 < 1000 Tanh[y] + z^(5/2)], Reals] => False ## It fails at y = 0, z = 0
+FindInstance[b == 1 && 0 <= c && c^3 <= 0, {b, c}, Reals] => {{b -> 1, c -> 0}}
+# With t > 0 the edge at 0 is left out, but the claim still fails further in
+Resolve[ForAll[{a, t}, t^2 + a^2 == 1 && 0 < t, Min[a, t] < t], Reals] => ! not settled
+Resolve[ForAll[{a, t}, t^2 + a^2 == 2 && 0 < t, Min[a, t] < t], Reals] => False ## Proven false
+FindInstance[t^2 + a^2 == 1 && 0 < t && t <= Min[a, t], {a, t}, Reals] => {{a -> 0.7...
+# Limits the wrong way round. Languages disagree about those
+Clip[3, {4/3, 1}] => ! the wrong way round
+Clip[x, {1, 0}] => ! the wrong way round
+clamp(x, 1, 0) => ! the wrong way round
+Clip[x, {Pi, 3}] => ! the wrong way round
+Clip[x, {a, b}] => Max[a, Min[b, x]] ## this takes a to be at or below b
+
+# The place can be a number that no double holds
+Resolve[ForAll[{x, y}, 0 < (x - 0.1)^2 + (y - 0.7)^2], Reals] => False ## It fails at x = 1/10, y = 7/10
+Resolve[ForAll[{x, y}, 2 <= x <= 8 && y <= 3, 0 < 1/3 (Cosh[2 (x - 3)] - 1) + (3 - y)], Reals] => False ## It fails at x = 3, y = 3
+FindInstance[1/3 <= x && y > 0 && (x - 1/3)/(1 + x) <= 0, {x, y}, Reals] => {{x -> 1/3, y -> 1}}
+# Claims without limits, or ones that touch their limit, by adding up what is above 0
+Resolve[ForAll[{a, b, x}, a < b && b < x, a < x], Reals] => True ## exact algebra
+Resolve[ForAll[{x, a, b}, a < b, a <= Clip[x, {a, b}] <= b], Reals] => True ## this takes a to be at or below b
+Resolve[ForAll[{a, b}, Min[a, b] <= Max[a, b]], Reals] => True ## exact algebra
+Resolve[ForAll[{a, b, t}, 0 <= t <= 1 && a <= b, a <= a + (b - a) t <= b], Reals] => True ## exact algebra
+Resolve[ForAll[{a, b, t}, 0 <= t <= 1, Min[a, b] <= (1 - t) a + t b <= Max[a, b]], Reals] => True ## exact algebra
+Resolve[ForAll[{a, b, t}, 0 <= t <= 2, Min[a, b] <= (1 - t) a + t b <= Max[a, b]], Reals] => False ## Proven false
+Resolve[ForAll[{a, b}, a >= 0 && b >= 0, (a + b)/2 >= Sqrt[a b]], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y}, Abs[Abs[x] - Abs[y]] <= Abs[x - y]], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y}, 0 <= x <= 1 && 0 <= y <= 1, Max[0, x + y - 1] <= x y <= Min[x, y]], Reals] => True ## exact algebra
+Resolve[ForAll[{p, q, a, b}, p >= 0 && q >= 0 && p + q == 1 && 0 <= a <= 1 && 0 <= b <= 1, 0 <= p a + q b <= 1], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y, a, b}, x^2 + y^2 == 1 && a^2 + b^2 == 1, -1 <= x a + y b <= 1], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y, a, b}, x^2 + y^2 == 1 && a^2 + b^2 == 1, -1 < x a + y b < 1], Reals] => False ## Proven false
+Resolve[ForAll[{a, b, x}, a < b && a <= x <= b, 0 <= (x - a)/(b - a) <= 1], Reals] => True ## exact algebra
+Resolve[ForAll[{x, m}, x >= 0 && m > 0, 0 <= x/(x + m) < 1], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y}, x >= 0 && y >= 0, Sqrt[x + y] <= Sqrt[x] + Sqrt[y]], Reals] => True ## exact algebra
+Resolve[ForAll[{x, n}, n > 0, 0 <= Mod[x, n] < n], Reals] => True ## exact algebra
+Resolve[ForAll[x, x - 1 < Floor[x] <= x], Reals] => True
+Resolve[ForAll[{a, x}, -Abs[a] <= a Sin[x] <= Abs[a]], Reals] => True ## exact algebra
+FindInstance[a < b && b < c && c < a, {a, b, c}, Reals] => {} ## exact algebra
+# A function that only rises keeps the order of what goes in
+Resolve[ForAll[{x, y}, x >= y, Exp[x] >= Exp[y]], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y}, x >= y, Exp[x] > Exp[y]], Reals] => False ## Proven false
+Resolve[ForAll[{k, a, b}, k > 0 && 0 <= a <= b, 0 < Exp[-k b] <= Exp[-k a] <= 1], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y}, 0 <= x <= y, x^2.2 <= y^2.2], Reals] => True ## exact algebra
+Resolve[ForAll[{x, y}, x <= y, x^2.2 <= y^2.2], Reals] => False ## one has none
+Resolve[ForAll[{x, y}, x <= y, If[x > 0, Log[x], 1] <= If[y > 0, Log[y], 1]], Reals] => False ## Proven false
+Resolve[ForAll[{x, y}, 0 < x <= y, If[x > 0, Log[x], 1] <= If[y > 0, Log[y], 1]], Reals] => True ## exact algebra
+
+# Plain numbers that only meet after a split into cases, and differ far down
+Resolve[ForAll[{x, y}, x > y, If[x > 0, Sqrt[2] + Sqrt[3], 5] < If[x > 0, Sqrt[5 + 2 Sqrt[6]] + 10^-500, 6]], Reals] => True
+FindInstance[x > y && If[x > y, Tanh[900], 5] >= If[x > y, 1, 6], {x, y}, Reals] => {}
+FindInstance[x > y && If[x > y, Tanh[900], 5] < If[x > y, 1, 6], {x, y}, Reals] => {{x -> ...
+# Zero to a positive power is still possible when other exponents have no value
+FindInstance[x == 0 && x^y < 1 && y == 1/3, {x, y}, Reals] => {{x -> 0, y -> 1/3}}
+FindInstance[x == 0 && y^2 == 1/9 && x^y == 0, {x, y}, Reals] => {{x -> 0, y -> 1/3}}
+# At x = 0 the power is defined, but x^y / x is not
+FindInstance[x <= 0 && x >= 0 && y^2 == 10 && y > 2 && x^(y-1) < 1, {x,y}, Reals] => {{x -> 0, y -> 3.16227766...
+Resolve[ForAll[{x,y}, x <= 0 && x >= 0 && y^2 == 10 && y > 2, x^(y-1) >= 1], Reals] => ! not settled
+# Subtracting the two sides must not cancel where they have no value
+FindInstance[x == 0 && Log[x] + 1 > Log[x], {x}, Reals] => {}
+Resolve[Exists[x, x == 1/3 && 1/(x-1/3) + 1 > 1/(x-1/3)], Reals] => False
+FindInstance[x == 1/3 && If[x>=1/3,1/(x-1/3)+1,0] > If[x>=1/3,1/(x-1/3),-1], {x}, Reals] => {}
+# Both ends are too close to 1 to order by rounding them
+Clip[0, {Tanh[60001], Tanh[60000]}] => ! the wrong way round
+clamp(x,erf(900),erf(899)) => ! the wrong way round
+# The point in a proof must still fit when read back as an exact number
+Resolve[ForAll[{x,y}, x == 3602879701896397/36028797018963968 && y == 1, x == 0], Reals] => False ## It fails at x = 3602879701896397/36028797018963968, y = 1.
+FindInstance[x == 1/3 && y >= -1/1000000 && y <= -1/100000019, {x,y}, Reals] => {{x -> 1/3, y -> -1/90909107}}
+Resolve[Exists[x, x == 0 && Log[x] + 1 > Log[x]], Reals] => False
+Resolve[Exists[{x,y}, x==1/3 && y==1/5 && If[x>=1/3,1/(x-1/3),0] < If[x>=1/3,1/(x-1/3)+1,1]], Reals] => False
+# A fixed endpoint still simplifies when its entire exponent is positive
+FullSimplify[0^(1+n), n > -1] => 0
+# The denominators are still on the tape. Splitting by every sign would take 256 cases.
+FindInstance[1/a+1/b+1/c+1/d+1/u+1/f+1/g+1/h>0, {a,b,c,d,u,f,g,h}, Reals] => {{a -> ...
+# No search runs when the conditions already contradict each other
+FindInstance[1 == 0, x, Reals] => {} ## the conditions rule out every case
+Resolve[Exists[{x,y}, x < y && Exp[x] > Exp[y]], Reals] => False ## No point fits.
+# A common factor cannot erase a zero divisor
+FindInstance[x == 0 && Mod[2 x, x] == 0, x, Reals] => {}
+FindInstance[x == 0 && Mod[0, x] == 0, x, Reals] => {}
+Resolve[Exists[x, x == 0 && Mod[x,x] == 0], Reals] => False
+# UnitStep includes 0. HeavisideTheta has no value there.
+FindInstance[HeavisideTheta[x] == 1 && x == 0, x, Reals] => {}
+Resolve[Exists[x, x == 0 && HeavisideTheta[x] > 0], Reals] => False
+N[HeavisideTheta[0]] => ! has no real value
+FindInstance[x == 1/3 && HeavisideTheta[3x-1] > 0, x, Reals] => ! not settled
+
+# A power comes apart into powers the formula already has. Each piece then has a value where the formula has one
+Sum[(-1)^k*(3 - k^2), {k, 1, n}] => -3/2 + (-1)^n*(3/2 - n/2 - n^2/2) ## Proven
+Sum[(-1)^k, {k, 0, n}] => 1/2 + (-1)^n/2 ## Proven
+Sum[(-1/2)^k, {k, 0, Infinity}] => 2/3 ## Proven
+Sum[k (-2)^k, {k, 0, n}] => -2/9 + (-2)^n*(2/9 + 2*n/3) ## Proven
+Sum[x^k, {k, 0, n}] => (-1 + x^(1 + n))/(-1 + x) ## Proven
+Sum[k x^k, {k, 1, n}] => (x - x^(1 + n) - n*x^(1 + n) + n*x^(2 + n))/(-1 + x)^2 ## Proven
+RSolve[{a[n+1] == -2 a[n], a[0] == 3}, a[n], n] => {{a[n] -> 3*(-2)^n}} ## Proven
+RSolve[{a[n+1] == r a[n] + b, a[0] == c}, a[n], n] => {{a[n] -> (-b + b*r^n - c*r^n + c*r^(1 + n))/(-1 + r)}} ## Proven
+RSolve[{u[n + 2] == a u[n + 1] + u[n], u[0] == 2, u[1] == a}, u[n], n] => {{u[n] -> (-2/(a + Sqrt[4 + a^2]))^n + 2^n*(1/(-a + Sqrt[4 + a^2]))^n}} ## Proven
+FullSimplify[(-1)^(n+1) == -(-1)^n] => (0 <= -1 || Floor[1 + n] == 1 + n) && (0 <= -1 || Floor[n] == n) ## Proven: both sides are the same
+FullSimplify[x^(a+2) - x^a == x^a (x^2 - 1)] => (0 <= x || Floor[a] == a) && (x != 0 || 0 < a) && (0 <= x || Floor[2 + a] == 2 + a) && (x != 0 || 0 < 2 + a) ## Proven: both sides are the same
+FullSimplify[(x^a - 1)(x^a + 1) == x^(2a) - 1] => (0 <= x || Floor[a] == a) && (x != 0 || 0 < a) && (0 <= x || Floor[2*a] == 2*a) && (x != 0 || 0 < 2*a) ## Proven: both sides are the same
+FullSimplify[(x y)^(a+1) == x y (x y)^a] => (0 <= x*y || Floor[1 + a] == 1 + a) && (x*y != 0 || 0 < 1 + a) && (0 <= x*y || Floor[a] == a) && (x*y != 0 || 0 < a) ## Proven: both sides are the same
+FullSimplify[x^a (1 - x) == x^a - x^(a+1), x >= 0] => (x != 0 || 0 < a) && (x != 0 || 0 < 1 + a) ## Proven: both sides are the same
+FullSimplify[(x^(a+1) + x^a)/x^a == x + 1] => (0 <= x || Floor[a] == a) && (x != 0 || 0 < a) && (0 <= x || Floor[1 + a] == 1 + a) && (x != 0 || 0 < 1 + a) && x^a != 0 ## Proven: both sides are the same
+FullSimplify[(-x)^n == (-1)^n x^n, Element[n, Integers] && x > 0] => (0 <= -x || Floor[n] == n) && (0 <= -1 || Floor[n] == n) ## Proven: both sides are the same
+Simplify[x^(n+2)/(x^2 - x)] => x^(1 + n)/(-1 + x) ## the input has no value where
+Simplify[x^(a+1)/x^a] => x ## the input has no value where
+Simplify[x^(a+1) - x x^a + x^(a-1), x >= 0] => x^(-1 + a) ## the input has no value where
+# x^(y+1) is x x^y at x = 0 only where y is above 0. x^y is x^(y-1) x only where y is above 1
+FullSimplify[x^(y+1) == x x^y, x >= 0 && y > 0] => True ## Proven: both sides are the same
+FullSimplify[x^(y-1) x == x^y, x >= 0 && y > 0] => x != 0 || 0 < -1 + y ## Proven: both sides are the same
+Resolve[ForAll[{x, a}, 0 <= x <= 2 && 1/2 <= a <= 2, x^(a+1) == x x^a], Reals] => True ## Proven
+Resolve[ForAll[{x, a}, 0 <= x <= 2 && 0 <= a <= 2, x^(a+1) == x x^a], Reals] => False ## one has none at a = 0, x = 0
+Resolve[ForAll[{x, a}, 0 <= x <= 2 && 1 <= a <= 2, x^(a+1)/x == x^a], Reals] => False ## Proven false
+Resolve[ForAll[{x, a}, 0 < x <= 2 && 1 <= a <= 2, x^(a+1)/x == x^a], Reals] => True ## Proven
+# A power of a power does not come apart. At a = -1/2, n = 1, x = -2 the sides of the first are 1/2 and -1/2
+FullSimplify[(x^(n + 1))^a == x^((n + 1) a)] => ! not settled
+FullSimplify[(x^2)^a == x^(2 a)] => (x^2)^a == x^(2*a) ## not equal everywhere
+Simplify[(x y)^(a - 1) x^(a - 1) y^(a - 1)] => x^(-1 + a)*y^(-1 + a)*(x*y)^(-1 + a)
+# These two used to stop the engine
+Simplify[0^(-a) + x, a > 0] => x ## the input has no value where 0 <= a
+Simplify[x^(100000 a)/x^a] => x^(99999*a) ## the input has no value where
+
+# At n = b^k a negative rate has a whole exponent, but no real logarithm
+RSolve[{t[n] == -2 t[n/2], t[1] == 1}, t[n], n] => {{t[n] -> (-2)^(Log[n]/Log[2])}} ## Proven
+r=t[n]/.First@RSolve[{t[n]==a t[n/3],t[1]==2},t[n],n]; Table[r/.{n->3^i,a->-2},{i,0,4}] => {2, -4, 8, -16, 32} ## Proven
+
+# A root of a power has to keep its sign even when a letter in the exponent happens to be even
+Simplify[Sqrt[x^(a+2)]/Abs[x],x!=0] /. {x->-2,a->2} => 2
+Simplify[Sqrt[x^(2a)]] /. {x->-2,a->1} => 2
+Simplify[(x^a)^(1/3)] /. {x->-2,a->2} => 2^(2/3)
+Series[Sqrt[x^(2a)],{x,-2,0}] /. a->1 => 2
+r=t[n]/.First@RSolve[{t[n+1]==-2t[n],t[0]==Sqrt[(-2)^(2a)]},t[n],n]; Table[r/.{n->i,a->1},{i,0,3}] => {2, -4, 8, -16} ## Proven
+
+# A sum with one term still has its value when the rate is 0
+Sum[k (x y)^k, {k, 2, n}] /. {x->0,n->2} => 0 ## Proven
+Sum[2 (1 - x)^k, {k, 1, n}] /. {x->1,n->1} => 0 ## Proven
+Sum[(-x)^k, {k, 1, n}] /. {x->0,n->1} => 0 ## Proven
+Sum[(x^2)^k, {k, 1, n}] /. {x->0,n->1} => 0 ## Proven
+Sum[x^(k+1/2), {k, 0, n}] /. {x->0,n->0} => 0 ## Proven
+Sum[(2 x y)^k, {k, 1, n}] /. {x->0,n->1} => 0 ## Proven
+Sum[(x^2 y)^k, {k, 1, n}] /. {x->0,n->1} => 0 ## Proven
+Sum[(x^2 y^2)^k, {k, 1, n}] /. {x->0,y->0,n->1} => 0 ## Proven
+
+# Looking for powers to take apart must not multiply out a large exponent
+Simplify[x^((a+b+c+d+e+f)^26)] => x^(a + b + c + d + e + f)^26
+FullSimplify[x^((a+b)^11+1)-x^((a+b)^11)==x^((a+b)^11)*(x-1),x>0] => True ## Proven
+
+# A difference after cancelling 1/x says nothing at x = 0. Neither side has a value there.
+FullSimplify[1/x + UnitStep[x] == 1/x + UnitStep[x] + UnitStep[-x^2], -1 < x < 1] => 1/x + UnitStep[x] == 1/x + UnitStep[x] + UnitStep[-x^2] ## whether both sides are the same is not settled
+FullSimplify[1/x + Floor[x^2] == 1/x + Floor[x^2] + UnitStep[-x^2], -1/2 < x < 1/2] => Floor[x^2] + 1/x == Floor[x^2] + 1/x + UnitStep[-x^2] ## whether both sides are the same is not settled
+FullSimplify[ArcTan[1/x] + Abs[Cos[x]] == ArcTan[1/x] + Floor[Abs[Cos[x]]] + Abs[Cos[x]], -1/2 < x < 3] => Abs[Cos[x]] + ArcTan[1/x] == Abs[Cos[x]] + ArcTan[1/x] + Floor[Abs[Cos[x]]] ## whether both sides are the same is not settled
+FullSimplify[Abs[Cos[x]] == Floor[Abs[Cos[x]]] + Abs[Cos[x]], -1/2 < x < 3] => Abs[Cos[x]] == Abs[Cos[x]] + Floor[Abs[Cos[x]]] ## At x = 0 the sides are 1 and 2
+FullSimplify[1/x + UnitStep[x] == 1/x + UnitStep[x] + UnitStep[-x^2] + UnitStep[-(x-1)^2],-2<x<2] => 1/x + UnitStep[x] == 1/x + UnitStep[x] + UnitStep[-x^2] + UnitStep[-(-1 + x)^2] ## At x = 1 the sides are 2 and 3
+FullSimplify[x + 1/y == 1/y] => x + 1/y == 1/y ## the sides are

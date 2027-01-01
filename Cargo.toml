@@ -1,0 +1,17 @@
+[package]
+name = "mathhead"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Does math for AI agents, so they don't have to do it in their head"
+repository = "https://github.com/B1tBandit/mathhead"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+dashu = "0.6.5"
+libm = "0.2.16"
+
+[dev-dependencies]
+tempfile = "3"

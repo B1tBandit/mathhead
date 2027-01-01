@@ -1,0 +1,4 @@
+interface:
+  display_name: "Derive and Check"
+  short_description: "Work out math with a real engine"
+  default_prompt: "Use $derive-and-check to work out this formula and try to break it before we build on it."
