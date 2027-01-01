@@ -15,7 +15,9 @@ So the fall takes about 3.2 seconds, and the second line says how the answer was
 
 Math Head is a command-line program written in Rust. It runs on your own computer, so you don't need an account, and it never goes online.
 
+<!-- Safari slows down on the AVIF and the WebP. Only Safari accepts HEIC, so that type gives it the GIF. -->
 <picture>
+  <source type="image/heic-sequence" srcset="assets/one-hour.gif">
   <source type="image/avif" srcset="assets/one-hour.avif">
   <img src="assets/one-hour.webp" width="720" alt="An AI agent with an old computer monitor for a head does math in a diner. It finds x != 1.">
 </picture>
